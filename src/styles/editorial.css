@@ -1427,6 +1427,16 @@
 }
 
 
+/* Present all four existing 9v9 formation guides without orphaning the fourth
+   card on its own row; other article related-card layouts stay untouched. */
+.coach-transition .coach-related { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1099px) {
+  .coach-transition .coach-related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .coach-transition .coach-related { grid-template-columns: 1fr; }
+}
+
 /* England 7v7-to-9v9 article: immediate answers and clear routes into the
    existing reviewed rules and formation guides. Editorial styling only. */
 .coach-transition__quick {
