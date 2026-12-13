@@ -30,6 +30,22 @@ assert(article.includes('2026–27'), 'refer to the current season for rules');
 assert(article.includes('englandfootball.com/participate/learn/brain-health/heading-in-football'), 'link to official heading rules');
 assert(article.includes('<CoachingNotes placement="article" />'), 'article needs its newsletter');
 const transition = read('src/pages/coaching/moving-from-7v7-to-9v9-england/index.astro');
+const transitionRecord = coachingArticles.find(a => a.slug === 'moving-from-7v7-to-9v9-england');
+assert.equal(transitionRecord?.published, '2026-11-11', 'retain original approved publication date');
+assert.equal(transitionRecord?.reviewer.approved, '2026-11-11', 'retain David Wilson review record');
+assert.equal(transitionRecord?.modified, '2026-12-13', 'date genuine editorial update');
+assert.equal(transitionRecord?.title, '7v7 to 9v9: what changes in England?', 'match on-page title and structured data');
+assert(transition.includes("title=\"7v7 to 9v9: England's 2026/27 Rules"), 'give transition a focused SERP title');
+assert(transition.includes('id="quick-answer"') && transition.includes('id="quick-answer-title"'), 'surface useful summary before the article');
+assert(transition.indexOf('id="quick-answer"') < transition.indexOf('id="age-groups"'), 'quick answers should precede detailed sections');
+for(const choice of ['rules', 'formations', 'seven']) {
+  assert(transition.includes('data-transition-choice="' + choice + '"'), 'track route to ' + choice);
+}
+assert(transition.includes('four different starting shapes'), 'update prose to reflect fourth published 9v9 guide');
+assert(transition.includes('href="/formations/9v9/2-2-3-1/"'), 'link new 2-2-3-1 formation alongside other three');
+assert(transition.includes('href="/videos/9v9-3-1-3-1/"'), 'give interested visitors a matching 9v9 video route');
+assert(transition.includes('dateModified: article.modified'), 'reflect genuine page presentation change in Article schema');
+assert(read('src/scripts/analytics.mjs').includes("track(`transition_quick_${transition}`)"), 'measure transitions with existing consent-first analytics');
 assert(transition.includes('Reviewed by {article.reviewer.name}'), 'only publish with reviewer acknowledgement');
 assert(transition.includes('2026/27') && transition.includes('U10 and U11 play 7v7'), 'state the England FutureFit age pathway');
 assert(transition.includes('2,035 square metres') && transition.includes('3,358 square metres'), 'publish correct pitch areas');
