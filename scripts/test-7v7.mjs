@@ -2,6 +2,7 @@
 /* Seven-a-side publication guard: check real review record, exact version,
  * published pages, independent tactical diagram validation and SEO visibility. */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { loadModel } from './load-content.mjs';
 import { contentVersion } from '../src/lib/model.mjs';
 import { publishedIssues } from '../src/lib/editorial.mjs';
@@ -142,3 +143,22 @@ assert.equal(draftArticle.isPartOf.url, pub.site.url + '/formations/7v7/');
 assert.equal(sitemapLastmod(issuePath(draft), pub), '2026-11-16');
 assert.ok(issueFeedXml(pub).includes(pub.site.url + issuePath(draft)), 'Reviewed Issue 02 must appear in published RSS');
 console.log(`PASS  7v7 Issue 02 published: ${draft.rules.length} principles, ${draft.roles.length} position groups, ${newFrames} frames, reviewed version ${contentVersion(draft)}`);
+
+
+// Quick-start is an editorial layout experiment, not a content-model change.
+const file = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const guideSource = file('src/pages/formations/7v7/[formation]/index.astro');
+const coverSource = file('src/components/FormationCover.astro');
+const videoSource = file('src/components/IssueVideo.astro');
+const analyticsSource = file('src/scripts/analytics.mjs');
+assert.ok(guideSource.includes("full && f.slug === '2-3-1'"), 'quick-start gated to 2-3-1, not every 7v7 guide');
+assert.ok(guideSource.includes('quickStart={quickStart}'), 'pilot passes its reviewed formation picture to the cover');
+assert.ok(guideSource.includes('guideFirst={true}'), 'pilot video describes shape-first reading journey');
+assert.ok(coverSource.includes('issue-cover__quick-shape'), 'cover shows starting shape immediately');
+for (const choice of ['positions', 'principles', 'watch']) {
+  assert.ok(coverSource.includes('data-formation-choice="' + choice + '"'), 'track distinct pilot quick choice: ' + choice);
+}
+assert.ok(videoSource.includes("track('video_play_click'"), 'video Play click reported with consent');
+assert.ok(analyticsSource.includes("track(`formation_quick_${choice}`"), 'pilot choices reported as distinct GA4 events');
+assert.ok(analyticsSource.includes("if (['positions', 'principles', 'watch'].includes(choice))"), 'pilot event names allowlisted');
+console.log('PASS  7v7 2-3-1 quick-start remains an isolated, tracked presentation experiment');
