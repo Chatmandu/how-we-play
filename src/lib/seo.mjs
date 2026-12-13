@@ -179,7 +179,7 @@ export function sitemapLastmod(route, model) {
   if (route === '/videos/' || route === '/videos/7v7-3-2-1/') return '2026-11-16';
   if (publishedVideos(model).some(v => v.href === route)) return '2026-11-12';
   const coachingArticle = coachingArticles.find(a => a.href === route);
-  if (coachingArticle) return asDate(coachingArticle.published);
+  if (coachingArticle) return asDate(coachingArticle.modified || coachingArticle.published);
   if (route === '/coaching/') return coachingArticles.map(a => asDate(a.published)).filter(Boolean).sort().at(-1) || null;
 
   const issue = model.formations.find(f => f.gate.allowed && f.issue && route.startsWith(issuePath(f)));
