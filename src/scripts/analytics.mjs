@@ -5,7 +5,8 @@
  * only ever runs on the production hosts in a public build (window.HWP_ANALYTICS is set by Base.astro).
  *
  * Events (see docs/ANALYTICS.md): page_view (automatic, with page metadata), support_click, newsletter_submit,
- * newsletter_signup, newsletter_error, playbook_download. No emails, names or free text are ever sent. */
+ * newsletter_signup, newsletter_error, playbook_download, video_play_click and
+ * formation_quick_positions/principles/watch. No emails, names or free text are ever sent. */
 const KEY = 'hwp-consent';
 const cfg = () => window.HWP_ANALYTICS || null;
 const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -69,5 +70,14 @@ export function init() {
     if (!a) return;
     if (a.dataset.support || /^https:\/\/ko-fi\.com\/howweplayfootball/.test(a.href)) track('support_click', { link_location: a.dataset.support || 'other', link_url: 'https://ko-fi.com/howweplayfootball' });
     if (a.hasAttribute('data-playbook')) track('playbook_download', { formation: a.dataset.playbook, file_name: a.pathname.split('/').pop() });
+    // Event names are separate so the three quick-start choices appear
+    // in standard GA4 Events reports without a custom dimension.
+    const choice = a.dataset.formationChoice;
+    if (['positions', 'principles', 'watch'].includes(choice)) {
+      track(`formation_quick_${choice}`, {
+        format: document.body.dataset.hwpFormat || '',
+        formation: document.body.dataset.hwpFormation || ''
+      });
+    }
   });
 }
