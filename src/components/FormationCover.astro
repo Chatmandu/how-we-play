@@ -19,7 +19,9 @@ const secondary = explainer
     <p class="issue-cover__promise">{full ? formationCoverLine(f) : f.idea}</p>
     {quickStart && (
       <figure class="issue-cover__quick-shape">
-        <img src={quickStart.image} alt={quickStart.alt} loading="eager" fetchpriority="high" decoding="async" />
+        {quickStart.image
+          ? <img src={quickStart.image} alt={quickStart.alt} loading="eager" fetchpriority="high" decoding="async" />
+          : <div class="issue-cover__quick-svg" set:html={quickStart.svg} />}
         <figcaption><strong>The starting shape</strong><span>{quickStart.caption}</span></figcaption>
       </figure>
     )}
