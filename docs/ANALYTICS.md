@@ -85,6 +85,15 @@ The property reports **zero key events overall** for the period, even though the
 - **Success measures:** After the search listing is recrawled, compare page-level organic clicks/impressions, engaged sessions and outbound journeys to formation guides. Consider at least 28 days, with small-sample cautions. A changed average position alone is not proof of an improvement.
 - **Editorial dates:** Original publication and David Wilson review remain **11 November 2026**. The new `modified` date is **13 December 2026** for page presentation, search copy and navigation.
 
+## YouTube growth sprint 02: playlists and connected journeys (13 December 2026)
+
+- **Implementation log and Studio queue:** [YouTube growth sprint 02](./YOUTUBE-GROWTH-SPRINT-02-2026-12-13.md).
+- Windsor.ai confirmed eight new placements in three existing playlists and ten updated full-length descriptions with `WATCH NEXT` links and/or new direct guide links.
+- Two practical video descriptions now contain `utm_campaign=coaching_explainers` (England 7v7-to-9v9 transition and Corner Playbook). The seven formation videos retain `utm_campaign=formation_explainers` from the first sprint.
+- The connected YouTube tools cannot set Shorts Related videos, end screens or native A/B tests, and cannot create a new set-piece playlist. These are separately listed as manual YouTube Studio actions; do **not** report them as implemented.
+- **Video traffic baseline (15 Nov–13 Dec):** 14,960 views, 8,928 Shorts feed views, 2,849 YouTube Search views, eight Shorts content-link views, 12 end-screen views. Subscriber snapshot 137; 91 channel subscribers gained, two lost. Data is platform-reported, and different breakdowns have different attribution rules.
+- Compare future GA4 tracked guide requests (`guide_email_sent`) by `utm_campaign` and downstream channel-level YouTube growth. YouTube viewing does not automatically equal website visits.
+
 ## YouTube and Reddit growth attribution (13 December 2026)
 
 - **Publishing pack:** [Seven YouTube description and pinned-comment links, community replies and rollout](./YOUTUBE-REDDIT-REFERRAL-SPRINT-2026-12-13.md).
