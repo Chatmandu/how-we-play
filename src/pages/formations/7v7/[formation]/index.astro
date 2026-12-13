@@ -96,7 +96,7 @@ const contents = full ? [
           </div>
         </section>
 
-        {explainer && quickStart && <IssueVideo youtubeId={explainer.youtubeId} formation={f.name} shape={f.shape} watchPageHref={explainer.href} format="7v7" principles={f.rules.map(r => r.title)} label={explainer.label} />}
+        {explainer && quickStart && <IssueVideo youtubeId={explainer.youtubeId} formation={f.name} shape={f.shape} watchPageHref={explainer.href} format="7v7" principles={f.rules.map(r => r.title)} label={explainer.label} guideFirst={true} />}
 
         <section class="ed-section chapter ed-grid" id="principles" aria-labelledby="c2-h">
           <div class="chapter__head chapter__head--wide"><p class="chapter__n">Chapter 2</p><h2 class="chapter__t" id="c2-h">{chap('principles').title}</h2><p class="ed-small">{chap('principles').dek}</p></div>
