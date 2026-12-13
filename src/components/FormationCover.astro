@@ -4,7 +4,7 @@ import Byline from './Byline.astro';
 import { statusChips, exploratoryStrip } from '../lib/ui.mjs';
 import { formationCoverLine } from '../lib/formation-cover.mjs';
 
-const { f, contents = [], full = false, exploratory = false, explainer = null } = Astro.props;
+const { f, contents = [], full = false, exploratory = false, explainer = null, quickStart = null } = Astro.props;
 const primary = explainer
   ? { href: '#watch', label: 'Watch the full explainer' }
   : { href: '#shape', label: 'Explore the starting shape' };
@@ -12,13 +12,28 @@ const secondary = explainer
   ? { href: '#shape', label: 'Start reading' }
   : { href: '#principles', label: 'See the four principles' };
 ---
-<header class="issue-cover issue-cover--refined ed-grid">
+<header class:list={["issue-cover", "issue-cover--refined", "ed-grid", { "issue-cover--quick": !!quickStart }]}>
   <div class="issue-cover__text">
     <p class="ed-kicker">{f.format} · Formation guide</p>
     <h1>The {f.name}</h1>
     <p class="issue-cover__promise">{full ? formationCoverLine(f) : f.idea}</p>
-    {full && <p class="issue-cover__deck">An illustrated guide to the starting shape, four playing principles and a role for every player.</p>}
-    {full && (
+    {quickStart && (
+      <figure class="issue-cover__quick-shape">
+        {quickStart.image
+          ? <img src={quickStart.image} alt={quickStart.alt} loading="eager" fetchpriority="high" decoding="async" />
+          : <div class="issue-cover__quick-svg" set:html={quickStart.svg} />}
+        <figcaption><strong>The starting shape</strong><span>{quickStart.caption}</span></figcaption>
+      </figure>
+    )}
+    {quickStart && full && (
+      <nav class="issue-cover__quick-choices" aria-label="Choose what to explore in this formation guide">
+        <a class="ed-btn" href="#jobs" data-formation-choice="positions">Player positions <span aria-hidden="true">→</span></a>
+        <a class="issue-cover__secondary" href="#principles" data-formation-choice="principles">Four principles <span aria-hidden="true">→</span></a>
+        {explainer && <a class="issue-cover__secondary" href="#watch" data-formation-choice="watch">Watch the full explainer <span aria-hidden="true">→</span></a>}
+      </nav>
+    )}
+    {!quickStart && full && <p class="issue-cover__deck">An illustrated guide to the starting shape, four playing principles and a role for every player.</p>}
+    {!quickStart && full && (
       <div class="issue-cover__actions">
         <a class="ed-btn" href={primary.href}>{primary.label}<span aria-hidden="true">↗</span></a>
         <a class="issue-cover__secondary" href={secondary.href}>{secondary.label} <span aria-hidden="true">→</span></a>

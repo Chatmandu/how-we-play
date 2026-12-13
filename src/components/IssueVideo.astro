@@ -14,8 +14,9 @@ interface Props {
   principlesHref?: string;
   watchPageHref?: string;
   watchPage?: boolean;
+  guideFirst?: boolean;
 }
-const { youtubeId, formation, shape, format = '9v9', principles = ['Middle first', 'One goes, one stays', 'Far side in', 'Show them wide, then go'], principlesHref = '#principles', watchPageHref = null, watchPage = false, label = `${format} · Formation video` } = Astro.props;
+const { youtubeId, formation, shape, format = '9v9', principles = ['Middle first', 'One goes, one stays', 'Far side in', 'Show them wide, then go'], principlesHref = '#principles', watchPageHref = null, watchPage = false, guideFirst = false, label = `${format} · Formation video` } = Astro.props;
 if (!/^[a-zA-Z0-9_-]{11}$/.test(youtubeId)) throw new Error('IssueVideo: invalid YouTube ID');
 
 const videoTitle = `How to play the ${formation} formation in ${format} football`;
@@ -29,10 +30,10 @@ const posterSvg = renderPitch(
   <div class="issue-video__heading">
     <p class="ed-kicker">{label}</p>
     <h2 id="issue-video-heading">{watchPage ? 'Watch the full explainer' : `Watch the ${formation} explained.`}</h2>
-    <p class="issue-video__lead">A full animated introduction to the starting shape, player responsibilities and our four playing principles. Watch first, then explore the tactics and positions in the guide below.</p>
+    <p class="issue-video__lead">{guideFirst ? 'You have seen the starting shape. Now watch the full animated explainer, then explore the four playing principles and player responsibilities further down this guide.' : 'A full animated introduction to the starting shape, player responsibilities and our four playing principles. Watch first, then explore the tactics and positions in the guide below.'}</p>
   </div>
 
-  <div class="issue-video__frame" data-youtube-embed data-youtube-id={youtubeId} data-youtube-title={videoTitle}>
+  <div class="issue-video__frame" data-youtube-embed data-youtube-id={youtubeId} data-youtube-title={videoTitle} data-youtube-format={format} data-youtube-formation={formation}>
     <button class="issue-video__launch" type="button" data-youtube-play aria-label={`Play video: ${videoTitle}. This will load an embedded YouTube player.`}>
       <span class="issue-video__poster" aria-hidden="true">
         <span class="issue-video__poster-copy">
@@ -239,6 +240,7 @@ const posterSvg = renderPitch(
 </style>
 
 <script>
+  import { track } from '../scripts/analytics.mjs';
   // No player, thumbnails or cookies are requested from YouTube before activation.
   document.querySelectorAll<HTMLElement>('[data-youtube-embed]').forEach(root => {
     const trigger = root.querySelector<HTMLButtonElement>('[data-youtube-play]');
@@ -246,6 +248,13 @@ const posterSvg = renderPitch(
     trigger.addEventListener('click', () => {
       const id = root.dataset.youtubeId || '';
       if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) return;
+      // Records the deliberate Play click, not proof of YouTube playback.
+      // GA4 is contacted only when the visitor has consented to analytics.
+      track('video_play_click', {
+        video_id: id,
+        format: root.dataset.youtubeFormat || '',
+        formation: root.dataset.youtubeFormation || ''
+      });
       const frame = document.createElement('iframe');
       frame.title = root.dataset.youtubeTitle || 'How We Play Football coaching video';
       frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;

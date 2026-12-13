@@ -75,7 +75,7 @@ for (const file of pages) {
       fail(route, 'formation guide is missing its refreshed editorial cover');
     }
     if (html.includes('id="shape"')) {
-      if (!html.includes('issue-cover__actions')) fail(route, 'full guide is missing cover actions');
+      if (!html.includes('issue-cover__actions') && !html.includes('issue-cover__quick-choices')) fail(route, 'full guide is missing cover actions');
       if (!html.includes('together--quick') || !html.includes('together__links')) {
         fail(route, 'playing together must use the concise linked pitchside reference');
       }
@@ -90,6 +90,29 @@ for (const file of pages) {
         fail(route, 'formation guide is missing its secondary reading action');
       }
     }
+  }
+  // Pilot guard: the reviewed 7v7 2-3-1 shape must appear on the cover,
+  // ahead of the detailed diagram and film, with three useful navigation choices.
+  if (route === '/formations/7v7/2-3-1/') {
+    const cover = html.indexOf('issue-cover--quick');
+    const figure = html.indexOf('class="issue-cover__quick-shape"');
+    const shape = html.indexOf('id="shape"');
+    const film = html.indexOf('id="watch"');
+    const principles = html.indexOf('id="principles"');
+    if (!(cover >= 0 && figure > cover && shape > figure && film > shape && principles > film)) {
+      fail(route, '2-3-1 pilot must show shape first, then full video, then playing principles');
+    }
+    for (const [choice, destination] of [['positions', '#jobs'], ['principles', '#principles'], ['watch', '#watch']]) {
+      const re = new RegExp('href="' + destination + '"[^>]*data-formation-choice="' + choice + '"');
+      if (!re.test(html)) fail(route, '2-3-1 quick-start link missing: ' + choice);
+    }
+    if (target === 'public' && !html.includes('src="/diagrams/formations/7v7-2-3-1-starting-shape.webp"')) {
+      fail(route, '2-3-1 cover must use its approved first-party image');
+    }
+  }
+  if (/^\/formations\/7v7\/(?:2-1-2-1|3-2-1)\/$/.test(route) &&
+      (html.includes('issue-cover--quick') || html.includes('data-formation-choice='))) {
+    fail(route, 'pilot quick-start must not change other reviewed 7v7 guides');
   }
   // Metadata
   const h1s = (html.match(/<h1[\s>]/g) || []).length;

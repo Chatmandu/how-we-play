@@ -35,6 +35,16 @@ const shape = { ...f.shape, title: f.shape.title || `${f.name} starting shape`, 
 const shapeSvg = renderPitch(shape, { theme: 'blue', title: shape.title, desc: shape.altSummary });
 // Public guides expose the same approved starting picture as a crawlable image file.
 const shapeImage = model.target === 'public' && full ? `/diagrams/formations/${f.format}-${f.slug}-starting-shape.svg` : null;
+// Targeted layout experiment, not a change to David's reviewed coaching content.
+// Show the existing approved starting picture before the video on this one guide.
+const quickStart = full && f.slug === '2-3-1'
+  ? {
+      image: shapeImage ? shapeImage.replace(/\.svg$/, '.webp') : null,
+      svg: shapeSvg,
+      alt: `${f.format} ${f.name} formation starting shape. ${shape.altSummary}`,
+      caption: f.shapeCue
+    }
+  : null;
 const label = issueLabel(f);
 const otherIssues = publishedIssues(model).filter(other => other.format === f.format && other.slug !== f.slug);
 // Film releases are editorial additions to the unchanged reviewed formation guides.
@@ -52,21 +62,24 @@ const description = full
   : `${f.sourceLabel} of a ${f.notation} guide for 7v7. Private preview, not reviewed.`;
 const jsonLd = issueStructuredData(model.site, f);
 const contents = full ? [
-  ...(explainer ? [{ href: '#watch', n: 'Watch', t: 'The full formation explainer' }] : []),
-  ...f.issue.chapters.map(c => ({ href: `#${c.id}`, n: `Chapter ${c.n}`, t: c.title })), 
+  ...(!quickStart && explainer ? [{ href: '#watch', n: 'Watch', t: 'The full formation explainer' }] : []),
+  ...f.issue.chapters.flatMap(c => [
+    { href: `#${c.id}`, n: `Chapter ${c.n}`, t: c.title },
+    ...(quickStart && c.id === 'shape' && explainer ? [{ href: '#watch', n: 'Watch', t: 'The full formation explainer' }] : [])
+  ]), 
   ...(f.issue.features && f.issue.features.length ? [{ href: '#features', n: 'Features', t: 'More from this issue' }] : []),
   { href: '#playbook', n: 'Playbook', t: 'The printable edition' }
 ] : [];
 ---
 <Base title={title} description={description} ids={['7v7-hub', f.registerId]} nav="7v7" crumbs={crumbs} jsonLd={jsonLd} editorial meta={{ type: 'formation_issue', format: f.format, issue: f.issue && f.issue.number, formation: f.slug, group: 'Formation issues' }}>
   <Gated ids={[f.registerId]}>
-    <FormationCover f={f} contents={contents} full={full} exploratory={exploratory} explainer={explainer}>
+    <FormationCover f={f} contents={contents} full={full} exploratory={exploratory} explainer={explainer} quickStart={quickStart}>
       <p slot="usa" class="ed-small usa-issue-link">Coaching 7v7 soccer in the USA? The {f.name} is one starting shape for teams, generally U9–U10. <a href="/coaching-in-the-usa/">Check US age groups and formats →</a></p>
     </FormationCover>
 
     {full ? (
       <>
-        {explainer && <IssueVideo youtubeId={explainer.youtubeId} formation={f.name} shape={f.shape} watchPageHref={explainer.href} format="7v7" principles={f.rules.map(r => r.title)} label={explainer.label} />}
+        {explainer && !quickStart && <IssueVideo youtubeId={explainer.youtubeId} formation={f.name} shape={f.shape} watchPageHref={explainer.href} format="7v7" principles={f.rules.map(r => r.title)} label={explainer.label} />}
         <section class="ed-section chapter ed-grid" id="shape" aria-labelledby="c1-h">
           <div class="chapter__head"><p class="chapter__n">Chapter 1</p><h2 class="chapter__t" id="c1-h">{chap('shape').title}</h2><p class="ed-small">{chap('shape').dek}</p></div>
           <figure class="sheet__pitch on-pitch chapter__fig">
@@ -82,6 +95,8 @@ const contents = full ? [
             <dl class="glance" style="margin-top:20px" aria-label="Notation">{f.structure.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
         </section>
+
+        {explainer && quickStart && <IssueVideo youtubeId={explainer.youtubeId} formation={f.name} shape={f.shape} watchPageHref={explainer.href} format="7v7" principles={f.rules.map(r => r.title)} label={explainer.label} guideFirst={true} />}
 
         <section class="ed-section chapter ed-grid" id="principles" aria-labelledby="c2-h">
           <div class="chapter__head chapter__head--wide"><p class="chapter__n">Chapter 2</p><h2 class="chapter__t" id="c2-h">{chap('principles').title}</h2><p class="ed-small">{chap('principles').dek}</p></div>

@@ -27,9 +27,24 @@ Register `content_type`, `format`, `issue_number` and `formation` as **event-sco
 | `newsletter_signup` | Mailchimp accepts the signup (double opt-in: pending confirmation) | `form_location`, `status` = `pending_confirmation` |
 | `newsletter_error` | Signup rejected or failed | `reason` (`already_subscribed`, `rejected`, `timeout`, `network`) |
 | `playbook_download` | Click on a link marked `data-playbook="<formation>"` | `formation`, `file_name` |
+| `video_play_click` | Visitor deliberately presses Play on a click-to-load YouTube poster. **Does not prove playback or completion.** | `video_id`, `format`, `formation` |
+| `formation_quick_positions` | Click the positions quick link on the 7v7 2-3-1 pilot | `format`, `formation` |
+| `formation_quick_principles` | Click the four principles quick link on the 7v7 2-3-1 pilot | `format`, `formation` |
+| `formation_quick_watch` | Click the watch quick link on the 7v7 2-3-1 pilot | `format`, `formation` |
 
 Never sent: email addresses, names, form text, player names or personalised playbook details. Button clicks are never counted as subscriptions.
 
 **`playbook_download`:** the PDF isn't released, so nothing fires yet. When it is, add `data-playbook="3-1-3-1"` to the download link and **switch off "File downloads" in GA4 Enhanced measurement** so downloads aren't counted twice. Enhanced measurement's "Outbound clicks" will also log Ko-fi clicks as `click`; use `support_click` for reporting.
+
+## 7v7 2-3-1 mobile quick-start pilot (13 December 2026)
+
+- **Scope:** Only `/formations/7v7/2-3-1/` shows the starting-shape picture in its cover, direct positions/principles/video choices, and Chapter 1 before the film. All approved coaching guidance remains unchanged.
+- **Before baseline:** 15 November to 12 December: 25 mobile landing sessions, 6 engaged sessions (24% engagement rate), 7.7 seconds average engagement per session. Small sample, so treat differences as directional.
+- **Measurement:** Once published, inspect GA4 Landing page + Device category (`/formations/7v7/2-3-1`, mobile) for engaged sessions, engagement rate and average engagement time. Compare with 7v7 2-1-2-1 and 3-2-1 without assuming a causal A/B test.
+- **Navigation:** Three distinct `formation_quick_*` events appear in ordinary GA4 Events reporting without custom dimensions. If you want `format` and `formation` breakdowns, register those event-scoped dimensions.
+- **Video:** `video_play_click` counts activation of the YouTube embed, not actual play time. Google only loads after pressing Play. GA4 only receives this event with analytics consent.
+- **Outcomes:** Monitor `guide_email_sent` and `newsletter_signup` alongside engagement. These are currently ordinary events unless explicitly marked as key events in GA4, so the Key events total may stay zero.
+- **Decision point:** Reassess after at least about 30 new measured mobile landing sessions, rather than judging the change on the first few visits; also manually check the page on a small phone.
+- **Privacy:** No analytics requests without consent, no new cookies and no personal data in these events.
 
 **Future paid playbooks:** use GA4's recommended ecommerce events (`view_item`, `begin_checkout`, `purchase`) under the same consent rules. Not implemented.
