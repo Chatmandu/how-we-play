@@ -1340,3 +1340,88 @@
   .video-library__copy > strong { font-size: clamp(40px, 11vw, 57px); }
   .watch-page__lead h1 { font-size: clamp(40px, 11vw, 62px); }
 }
+
+
+/* 7v7 2-3-1 mobile quick-start pilot.
+   Uses the same reviewed formation picture as Chapter 1, ahead of the film.
+   This opt-in pattern is only rendered where FormationCover receives quickStart. */
+.issue-cover--quick .issue-cover__text { min-width: 0; }
+.issue-cover--quick h1 { margin-bottom: 16px; }
+.issue-cover--quick .issue-cover__promise { max-width: 39ch; }
+.issue-cover__quick-shape {
+  width: 100%;
+  margin: clamp(16px, 2.2vw, 26px) 0 0;
+  border: 1px solid var(--hwp-color-ink);
+  background: var(--hwp-color-pitch-blue);
+  min-width: 0;
+  overflow: hidden;
+}
+.issue-cover__quick-shape > img,
+.issue-cover__quick-svg :global(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.issue-cover__quick-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  min-height: 220px;
+}
+.issue-cover__quick-shape figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 13px 16px 15px;
+  background: var(--hwp-surface-page);
+  color: var(--hwp-text-primary);
+  font: 400 14px/1.5 var(--ed-sans);
+}
+.issue-cover__quick-shape figcaption strong {
+  font: 900 20px/1.1 var(--ed-display);
+  text-transform: uppercase;
+}
+.issue-cover__quick-choices {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 18px;
+}
+.issue-cover__quick-choices a {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.issue-cover__quick-choices .ed-btn { padding: 12px 17px; }
+.issue-cover__quick-choices .issue-cover__secondary {
+  padding: 10px 4px;
+  text-decoration: none;
+  border-bottom: 2px solid var(--hwp-color-pitch-blue);
+}
+.issue-cover__quick-choices a:focus-visible {
+  outline: 3px solid var(--hwp-color-pitch-blue);
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .issue-cover--quick { padding-top: 18px; }
+  .issue-cover--quick .ed-kicker { margin-bottom: 12px; }
+  .issue-cover--quick h1 { margin-bottom: 12px; font-size: clamp(50px, 13vw, 74px); }
+  .issue-cover--quick .issue-cover__promise { font-size: 19px; line-height: 1.28; }
+  .issue-cover__quick-shape > img,
+  .issue-cover__quick-svg :global(svg) { max-height: 290px; }
+  .issue-cover__quick-choices { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .issue-cover__quick-choices a { width: 100%; min-height: 48px; }
+  .issue-cover__quick-choices .issue-cover__secondary {
+    padding: 10px 14px;
+    border: 1px solid var(--hwp-color-rule);
+  }
+  .issue-cover--quick .issue-toc { margin-top: 24px; }
+  .issue-cover--quick .issue-cover__meta { margin-top: 20px; }
+}
