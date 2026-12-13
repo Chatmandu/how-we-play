@@ -105,6 +105,7 @@ test('Sitemap publication dates are stable and never fabricated from build time'
   assert.equal(sitemapLastmod('/formations/7v7/', model), '2026-11-12');
   assert.equal(sitemapLastmod('/formations/9v9/', model), '2026-11-12');
   assert.equal(sitemapLastmod('/privacy/', model), site.privacy.lastUpdated);
+  assert.equal(sitemapLastmod('/coaching/moving-from-7v7-to-9v9-england/', model), '2026-12-13', 'sitemap uses real presentation update date');
   assert.equal(sitemapLastmod('/videos/', model), '2026-11-16');
   for (const v of publishedVideos(model)) assert.equal(sitemapLastmod(v.href, model), v.slug === '7v7-3-2-1' ? '2026-11-16' : '2026-11-12');
 });
