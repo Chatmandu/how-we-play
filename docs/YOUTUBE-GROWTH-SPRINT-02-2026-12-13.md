@@ -80,7 +80,18 @@ Go to **YouTube Studio → Content → Videos → select video → Editor → En
 
 **Do not assume an end screen already exists.** Check before editing, and retain a better-performing existing end screen if YouTube Studio shows it.
 
-### C. Prepare a native YouTube A/B title test for 9v9 3-1-3-1
+### C. Create a dedicated set-piece collection
+
+The channel currently has **no dedicated set-piece playlist**. Windsor.ai can add videos to existing playlists but cannot create a new playlist.
+
+In **YouTube Studio → Content → Playlists → New playlist**, create:
+
+- **Title:** `Set-Piece Coaching: Corners and Free Kicks | 9v9 Football`
+- **Description:** `Free, practical corner and free-kick routines for grassroots 9v9 coaches. Explore animated examples, short corners, disguise, timed runs and different finishing options. Every routine is a starting point you can adapt to your players.`
+- **Suggested opening order:** [The Corner Playbook](https://youtu.be/gNn6oJWGbEs), [Short Corners: Three Options](https://youtu.be/nMiwIq0FH3o), [The Pullback Free Kick](https://youtu.be/0S5O28GWLJA), [Dummy & Slip](https://youtu.be/x7nqiW1170c), [Spin-Out](https://youtu.be/vBSKZYpuwXM), [Backheel Bait](https://youtu.be/Gg8-tP1z5vM), [Flying Dutchman Revisited](https://youtu.be/n-as9D_AHWA), [Second Wave](https://youtu.be/fJuS4ifctyE).
+- **Playlist status:** not created. Confirm ordering and public visibility in Studio; avoid replacing the four existing playlists.
+
+### D. Prepare a native YouTube A/B title test for 9v9 3-1-3-1
 
 [Target video](https://youtu.be/KEKPal0Upd4). Baseline in the available 15 November–13 December reporting window: 229 views, average viewing time 2:56, zero attributed subscribers in that same period. The video runs approximately 4:52.
 
