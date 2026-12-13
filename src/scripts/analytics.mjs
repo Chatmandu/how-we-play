@@ -79,5 +79,11 @@ export function init() {
         formation: document.body.dataset.hwpFormation || ''
       });
     }
+    // Three distinct, consent-aware actions on the England 7v7-to-9v9
+    // transition article. Event names are reportable without custom dimensions.
+    const transition = a.dataset.transitionChoice;
+    if (['rules', 'formations', 'seven'].includes(transition)) {
+      track(`transition_quick_${transition}`);
+    }
   });
 }
