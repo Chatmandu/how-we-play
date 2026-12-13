@@ -37,6 +37,43 @@ Register `content_type`, `format`, `issue_number` and `formation` as **event-sco
 
 Never sent: email addresses, names, form text, player names or personalised playbook details. Button clicks are never counted as subscriptions.
 
+## Configure GA4 key events: guide sends and newsletter requests
+
+**Action required in GA4 Admin, property `559722984` (howweplayfootball.com).** Windsor.ai can read GA4 but cannot edit the property's event settings. No change to the website tag is needed.
+
+### Verified baseline
+
+GA4 via Windsor.ai, **15 November to 12 December 2026**:
+
+| Event | Count | Key-event count | What it really means |
+|---|---:|---:|---|
+| `guide_email_request` | 10 | 0 | Valid submission; the delivery service may still fail. Do **not** mark as a key event. |
+| `guide_email_sent` | 10 | 0 | The guide-email API returned success after receiving the request. Primary outcome; **mark as a key event**. Not proof that the recipient opened the email. |
+| `newsletter_signup` | 4 | 0 | Mailchimp accepted a subscription request, **pending double opt-in email confirmation**. Optional secondary outcome; mark as a key event only when reported as **newsletter requests**, never confirmed subscribers. |
+
+The property reports **zero key events overall** for the period, even though the two useful outcomes have been tracked as regular events. There is no reason to track `guide_email_request` as a success merely because it happened to equal the number of sends during this period.
+
+**Implementation (requires GA4 property Editor access):**
+
+1. Sign in to [Google Analytics](https://analytics.google.com/) and select the **howweplayfootball.com** property (property ID `559722984`).
+2. Go to **Admin → Data display → Events**, then **Recent events**. Search for `guide_email_sent`.
+3. Select its **star** to **mark as a key event**. Do **not** select `guide_email_request`, `guide_email_error`, `newsletter_submit` or `support_click`.
+4. Optionally select the star for `newsletter_signup`, but label it in reporting as *newsletter opt-in requests*, not confirmed subscribers.
+5. Don't create new events with duplicate names: both events are already collected by the site. Google notes that marking an event as key does **not** backfill historical metrics.
+6. Check **Reports → Engagement → Events** and **Traffic acquisition** after new traffic generates these events. Allow up to a day for ordinary reports to reflect the change. The 10 historic sends / 4 newsletter requests remain ordinary events in the previous period.
+
+**Source:** [Google Analytics Help: Mark events as key events](https://support.google.com/analytics/answer/13128484?hl=en-GB).
+
+**Tracking quality:** the guide-email event fires only after the `/api/guide-email` endpoint reports success, and `newsletter_signup` is sent when Mailchimp responds with a **pending confirmation** status. These are **event counts**, not unique coaches or confirmed Mailchimp subscribers. Actual delivery and subscription confirmation require additional server/Mailchimp evidence.
+
+**Reporting once enabled:**
+
+- Main north-star outcome: `guide_email_sent` events and key events by source and landing page.
+- Secondary: `newsletter_signup` events (pending confirmation), initially track separately from the main guide-delivery outcome.
+- Efficiency: engaged sessions, guide sends per 100 measured sessions and search clicks. Avoid assuming consented GA4 represents all visits.
+- YouTube/Reddit links tagged with UTMs may appear under new source/medium values. Use both campaign dimensions and referrals.
+- Do not compare key events across the activation date as if GA4 had tracked them historically. Compare `event_count` for the full period or use key-event data **only after activation**.
+
 **`playbook_download`:** the PDF isn't released, so nothing fires yet. When it is, add `data-playbook="3-1-3-1"` to the download link and **switch off "File downloads" in GA4 Enhanced measurement** so downloads aren't counted twice. Enhanced measurement's "Outbound clicks" will also log Ko-fi clicks as `click`; use `support_click` for reporting.
 
 ## England 7v7-to-9v9 search and navigation update (13 December 2026)
