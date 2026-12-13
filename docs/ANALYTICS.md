@@ -85,6 +85,14 @@ The property reports **zero key events overall** for the period, even though the
 - **Success measures:** After the search listing is recrawled, compare page-level organic clicks/impressions, engaged sessions and outbound journeys to formation guides. Consider at least 28 days, with small-sample cautions. A changed average position alone is not proof of an improvement.
 - **Editorial dates:** Original publication and David Wilson review remain **11 November 2026**. The new `modified` date is **13 December 2026** for page presentation, search copy and navigation.
 
+## YouTube housekeeping sprint 03: existing content optimisation (13 December 2026)
+
+- **Implementation log and Studio handover:** [YouTube housekeeping sprint 03](./YOUTUBE-HOUSEKEEPING-SPRINT-03-2026-12-13.md).
+- **Completed directly on YouTube:** eight metadata fixes (including five corrected tag typos and two clearer Shorts titles); five new long-form `WATCH NEXT` descriptions; three additions to the existing Explainers playlist, all verified by a fresh YouTube read.
+- **Caption metadata:** 10 of 43 videos flagged `video_has_captions=true`; 33 flagged `false`. Seven longer explainers need a Studio captions check. A `false` metadata flag alone does not prove that no auto-captions are available.
+- **Not applied:** channel name/homepage/website link, caption tracks, exact chapter timing, Shorts Related video, native cards/end screens, and native A/B test. These require YouTube Studio and should not be recorded as live.
+- **Measures:** YouTube subscriber gains, playlists, Shorts content-link and end-screen referrals; and GA4 `guide_email_sent` across tracked video landing campaigns. Tags are housekeeping, not evidence of growth.
+
 ## YouTube growth sprint 02: playlists and connected journeys (13 December 2026)
 
 - **Implementation log and Studio queue:** [YouTube growth sprint 02](./YOUTUBE-GROWTH-SPRINT-02-2026-12-13.md).
