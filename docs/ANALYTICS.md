@@ -48,6 +48,14 @@ Never sent: email addresses, names, form text, player names or personalised play
 - **Success measures:** After the search listing is recrawled, compare page-level organic clicks/impressions, engaged sessions and outbound journeys to formation guides. Consider at least 28 days, with small-sample cautions. A changed average position alone is not proof of an improvement.
 - **Editorial dates:** Original publication and David Wilson review remain **11 November 2026**. The new `modified` date is **13 December 2026** for page presentation, search copy and navigation.
 
+## YouTube and Reddit growth attribution (13 December 2026)
+
+- **Publishing pack:** [Seven YouTube description and pinned-comment links, community replies and rollout](./YOUTUBE-REDDIT-REFERRAL-SPRINT-2026-12-13.md).
+- **GA4 baseline (15 Nov–12 Dec):** YouTube `youtube.com + m.youtube.com` 21 sessions, 12 engaged and 1 `guide_email_sent` event. Reddit `reddit.com + out.reddit.com` 14 sessions, 8 engaged, 3 `guide_email_sent` and 1 `newsletter_signup` event. Attribution does not identify a specific Reddit post.
+- **Campaign UTMs:** `utm_source=youtube&utm_medium=video&utm_campaign=formation_explainers`; each long-form video uses distinct `utm_content` for `description` and `pinned`. Reddit uses `utm_source=reddit&utm_medium=social&utm_campaign=coach_community` when links are allowed.
+- **Important reporting change:** Tagged links may move visits out of the historical `youtube.com / referral` and `reddit.com / referral` buckets. Compare **all** related sources/mediums and the campaigns, not the referral categories alone.
+- **Measurement:** `guide_email_sent` and `newsletter_signup` are event counts, not confirmed unique individuals or key events. No new cookies or attribution scripts are introduced by tagged URLs. Assess after 28 days from actual publication, with consent and small-sample caveats.
+
 ## 7v7 2-3-1 mobile quick-start pilot (13 December 2026)
 
 - **Scope:** Only `/formations/7v7/2-3-1/` shows the starting-shape picture in its cover, direct positions/principles/video choices, and Chapter 1 before the film. All approved coaching guidance remains unchanged.
