@@ -318,6 +318,24 @@ for (const file of pages) {
     const diagrams = (html.match(/<svg[^>]*class="hwp-pitch[^"]*"/g) || []).length;
     if (diagrams < 4) fail(route, 'corner guide needs its four illustrated examples');
   }
+  if (target === 'public' && route === '/coaching/moving-from-7v7-to-9v9-england/') {
+    for (const marker of [
+      'id="quick-answer"', 'id="quick-answer-title"',
+      'data-transition-choice="rules"', 'data-transition-choice="formations"',
+      'data-transition-choice="seven"', 'id="age-groups"', 'id="comparison"',
+      'id="formations"', 'href="/videos/9v9-3-1-3-1/"',
+      '2026/27', 'data-cn-location="article"'
+    ]) if (!html.includes(marker)) fail(route, 'transition article missing ' + marker);
+    if (!(html.indexOf('id="quick-answer"') < html.indexOf('id="age-groups"'))) {
+      fail(route, 'transition quick answer must come before detailed 7v7 rules');
+    }
+    for (const shape of ['3-1-3-1', '3-3-2', '3-2-3', '2-2-3-1']) {
+      if (!html.includes('href="/formations/9v9/' + shape + '/"')) fail(route, 'transition guide missing published 9v9 shape ' + shape);
+    }
+    if (!html.includes('dateModified') || !html.includes('2026-12-13')) {
+      fail(route, 'Article structured data must record the real editorial change');
+    }
+  }
   // The newsletter should be visible where readers find useful coaching content.
   // Multiple forms on a page must retain unique accessible IDs and placement tracking.
   if (target === 'public') {
