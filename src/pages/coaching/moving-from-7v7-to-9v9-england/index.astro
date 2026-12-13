@@ -20,6 +20,7 @@ const jsonLd = [
     headline: article.title,
     description: article.description,
     datePublished: article.published,
+    dateModified: article.modified,
     image: [{ '@type': 'ImageObject', url: image, width: 1200, height: 630, caption: article.shortTitle }],
     author: { '@type': 'Person', '@id': site.url + '/about/#niall-walsh', name: site.author.name, url: site.url + site.author.url },
     reviewedBy: { '@type': 'Person', name: article.reviewer.name, description: article.reviewer.qualification },
@@ -46,17 +47,18 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Coaching guides', href: 
 const fa7 = 'https://learn.englandfootball.com/articles-and-resources/coaching/resources/2025/How-to-play-and-manage-7v7-games';
 const fa9 = 'https://learn.englandfootball.com/articles-and-resources/coaching/resources/2025/How-to-play-and-manage-9v9-games';
 ---
-<Base title="Moving from 7v7 to 9v9 in England: 2026/27 Guide | How We Play Football" description={article.description} ids={[]} nav="coaching" crumbs={crumbs} ogType="article" jsonLd={jsonLd} editorial meta={{ type: 'coaching_article', format: '9v9', group: 'Coaching guides' }}>
+<Base title="7v7 to 9v9: England's 2026/27 Rules | How We Play Football" description={article.description} ids={[]} nav="coaching" crumbs={crumbs} ogType="article" jsonLd={jsonLd} editorial meta={{ type: 'coaching_article', format: '9v9', group: 'Coaching guides' }}>
   <article class="coach-article coach-transition">
     <header class="coach-article__cover ed-grid">
       <div class="coach-article__intro">
         <p class="ed-kicker">Coaching guide 02 · England 2026/27</p>
-        <h1>Moving from 7v7 to 9v9? Here's what changes in England.</h1>
-        <p class="ed-stand">Moving from seven-a-side to nine-a-side isn't just a case of adding two players. There's more ground to cover, offside comes into play and the goalkeeper may have less time to decide what to do at a goal kick.</p>
+        <h1>7v7 to 9v9: what changes in England?</h1>
+        <p class="ed-stand">In England's 2026/27 youth pathway, teams move from seven-a-side at U11 to nine-a-side at U12. The recommended pitch is about 65% bigger, offside is introduced and the retreat line at goal kicks disappears. Here's what coaches and players need to know.</p>
         <div class="coach-article__byline">
           <span>By <a href="/about/">{site.author.name}</a> · Grassroots coach</span>
           <span>Reviewed by {article.reviewer.name} · {article.reviewer.qualification}</span>
           <span><time datetime={article.published}>{longDate(article.published)}</time> · {article.minutes} min read</span>
+          {article.modified && <span>Updated <time datetime={article.modified}>{longDate(article.modified)}</time></span>}
           <span>England · 7v7 U10–U11 to 9v9 U12–U13</span>
         </div>
       </div>
@@ -73,6 +75,25 @@ const fa9 = 'https://learn.englandfootball.com/articles-and-resources/coaching/r
         </ol>
       </nav>
     </header>
+
+    <section class="coach-transition__quick ed-grid" id="quick-answer" aria-labelledby="quick-answer-title">
+      <div class="coach-transition__quick-head">
+        <p class="ed-kicker">The short answer</p>
+        <h2 class="ed-h2" id="quick-answer-title">Four changes coaches need to know</h2>
+        <p class="ed-small">England's 2026/27 youth football pathway. These are the FA's format rules and recommended pitch sizes, not a replacement for your league's regulations.</p>
+      </div>
+      <ul class="coach-transition__quick-facts">
+        <li><span>01 · Age groups</span><strong>U11 to U12</strong><p>7v7 at U10–U11 becomes 9v9 at U12–U13.</p></li>
+        <li><span>02 · Pitch area</span><strong>65% bigger</strong><p>Based on the recommended 55 × 37m and 73 × 46m pitches.</p></li>
+        <li><span>03 · Offside</span><strong>Introduced</strong><p>Not used in England's 7v7, but part of 9v9.</p></li>
+        <li><span>04 · Goal kicks</span><strong>No retreat line</strong><p>Opponents no longer have to retreat at goal kicks in 9v9.</p></li>
+      </ul>
+      <nav class="coach-transition__quick-actions" aria-label="Explore the 7v7 to 9v9 guide">
+        <a href="#comparison" class="ed-btn" data-transition-choice="rules">Compare the rules <span aria-hidden="true">→</span></a>
+        <a href="#formations" data-transition-choice="formations">Explore 9v9 formations <span aria-hidden="true">→</span></a>
+        <a href="/formations/7v7/" data-transition-choice="seven">Revisit 7v7 guides <span aria-hidden="true">→</span></a>
+      </nav>
+    </section>
 
     <section class="coach-article__section ed-grid" id="age-groups" aria-labelledby="age-groups-title">
       <div class="coach-article__section-heading">
@@ -182,16 +203,18 @@ const fa9 = 'https://learn.englandfootball.com/articles-and-resources/coaching/r
       <div class="coach-article__section-heading">
         <p class="ed-kicker">Find a starting shape</p>
         <h2 class="ed-h2" id="formations-title">So which 9v9 formation should we use?</h2>
-        <p class="ed-lede">There isn't one answer for every team. Our free illustrated guides explain the roles and principles behind three different shapes.</p>
+        <p class="ed-lede">There isn't one answer for every team. Our free illustrated guides explain the roles and principles behind four different starting shapes.</p>
       </div>
       <nav class="coach-related" aria-label="9v9 formation guides">
         <a href="/formations/9v9/3-1-3-1/"><span>9v9 formation</span><strong>3-1-3-1</strong><span aria-hidden="true">→</span></a>
         <a href="/formations/9v9/3-3-2/"><span>9v9 formation</span><strong>3-3-2</strong><span aria-hidden="true">→</span></a>
         <a href="/formations/9v9/3-2-3/"><span>9v9 formation</span><strong>3-2-3</strong><span aria-hidden="true">→</span></a>
+        <a href="/formations/9v9/2-2-3-1/"><span>9v9 formation</span><strong>2-2-3-1</strong><span aria-hidden="true">→</span></a>
       </nav>
       <div class="coach-transition__body">
         <p>The <a href="/formations/9v9/3-1-3-1/">3-1-3-1</a> uses a player screening the defence, with width ahead and a link between midfield and attack. The <a href="/formations/9v9/3-3-2/">3-3-2</a> places three across midfield and two forwards, with decisions about who supports and who stays. The <a href="/formations/9v9/3-2-3/">3-2-3</a> has two midfield players between the defensive and attacking lines.</p>
-        <p>Explore all the options in the <a href="/formations/9v9/">full 9v9 collection</a>. If you're staying at seven-a-side for another season, the <a href="/formations/7v7/">7v7 formation guides</a> remain useful. There's no rush to move children into larger formats before they're ready.</p>
+        <p>The <a href="/formations/9v9/2-2-3-1/">2-2-3-1</a> is another option to explore. Compare all four shapes in the <a href="/formations/9v9/">9v9 formation collection</a>, or <a href="/videos/9v9-3-1-3-1/">watch the 3-1-3-1 video explainer</a> if you'd rather see a formation in action.</p>
+        <p>If you're staying at seven-a-side for another season, the <a href="/formations/7v7/">7v7 formation guides</a> remain useful. There's no rush to move children into larger formats before they're ready.</p>
         <p class="coach-transition__closing"><strong>The takeaway:</strong> More players and space bring new decisions. Give the team clear starting points, check the current rules and let children learn the rest through playing.</p>
       </div>
       <div class="coach-source"><p><strong>About this guide:</strong> Written for England's 2026/27 youth pathway and reviewed by {article.reviewer.name}, {article.reviewer.qualification}. Coaching suggestions are adaptable, not official FA instructions. US youth soccer formats and build-out line rules differ. Always follow your league's current rules.</p></div>

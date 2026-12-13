@@ -1425,3 +1425,120 @@
   .issue-cover--quick .issue-toc { margin-top: 24px; }
   .issue-cover--quick .issue-cover__meta { margin-top: 20px; }
 }
+
+
+/* Present all four existing 9v9 formation guides without orphaning the fourth
+   card on its own row; other article related-card layouts stay untouched. */
+.coach-transition .coach-related { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1099px) {
+  .coach-transition .coach-related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .coach-transition .coach-related { grid-template-columns: 1fr; }
+}
+
+/* England 7v7-to-9v9 article: immediate answers and clear routes into the
+   existing reviewed rules and formation guides. Editorial styling only. */
+.coach-transition__quick {
+  padding-top: clamp(28px, 4vw, 54px);
+  padding-bottom: clamp(28px, 4vw, 54px);
+  row-gap: clamp(18px, 2.3vw, 28px);
+  border-bottom: 1px solid var(--hwp-color-rule);
+}
+.coach-transition__quick-head {
+  grid-column: 2 / span 10;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.coach-transition__quick-head .ed-h2 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(34px, 4.6vw, 64px);
+}
+.coach-transition__quick-head .ed-small {
+  margin: 0;
+  max-width: 65ch;
+}
+.coach-transition__quick-facts {
+  grid-column: 2 / span 10;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  gap: 16px;
+}
+.coach-transition__quick-facts li {
+  min-width: 0;
+  padding: 15px 12px 12px;
+  display: grid;
+  align-content: start;
+  gap: 11px;
+  border-top: 4px solid var(--hwp-color-pitch-blue);
+  background: #E9E6DF;
+}
+.coach-transition__quick-facts span {
+  font: 800 12px/1.3 var(--ed-sans);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--hwp-text-secondary);
+}
+.coach-transition__quick-facts strong {
+  font: 900 clamp(25px, 2.4vw, 36px)/.98 var(--ed-display);
+  text-transform: uppercase;
+}
+.coach-transition__quick-facts p {
+  margin: 0;
+  font: 400 15px/1.5 var(--ed-sans);
+}
+.coach-transition__quick-actions {
+  grid-column: 2 / span 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+.coach-transition__quick-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--hwp-text-primary);
+  font: 700 15px/1.3 var(--ed-sans);
+  text-underline-offset: 4px;
+}
+.coach-transition__quick-actions a.ed-btn {
+  padding: 12px 16px;
+  color: var(--hwp-color-paper);
+}
+.coach-transition__quick-actions a:focus-visible {
+  outline: 3px solid var(--hwp-color-pitch-blue);
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .coach-transition__quick-head,
+  .coach-transition__quick-facts,
+  .coach-transition__quick-actions { grid-column: 1 / -1; }
+  .coach-transition__quick-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .coach-transition .coach-article__cover { padding-top: 28px; padding-bottom: 28px; }
+  .coach-transition__quick { padding-top: 26px; padding-bottom: 30px; row-gap: 18px; }
+  .coach-transition__quick-facts { gap: 10px; }
+  .coach-transition__quick-facts li { padding: 13px 12px; gap: 9px; }
+  .coach-transition__quick-facts strong { font-size: clamp(23px, 6vw, 30px); }
+  .coach-transition__quick-facts p { font-size: 14px; }
+  .coach-transition__quick-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .coach-transition__quick-actions a {
+    padding: 12px 14px;
+    min-height: 48px;
+    border: 1px solid var(--hwp-color-rule);
+  }
+  .coach-transition__quick-actions a.ed-btn { border: none; }
+}
+@media print {
+  .coach-transition__quick-actions { display: none; }
+  .coach-transition__quick-facts li { break-inside: avoid; }
+}

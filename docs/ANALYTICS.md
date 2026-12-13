@@ -31,10 +31,22 @@ Register `content_type`, `format`, `issue_number` and `formation` as **event-sco
 | `formation_quick_positions` | Click the positions quick link on the 7v7 2-3-1 pilot | `format`, `formation` |
 | `formation_quick_principles` | Click the four principles quick link on the 7v7 2-3-1 pilot | `format`, `formation` |
 | `formation_quick_watch` | Click the watch quick link on the 7v7 2-3-1 pilot | `format`, `formation` |
+| `transition_quick_rules` | Click the comparison shortcut on the England 7v7-to-9v9 article | None |
+| `transition_quick_formations` | Click the 9v9 formation shortcut on the England transition article | None |
+| `transition_quick_seven` | Click the 7v7 guides shortcut on the England transition article | None |
 
 Never sent: email addresses, names, form text, player names or personalised playbook details. Button clicks are never counted as subscriptions.
 
 **`playbook_download`:** the PDF isn't released, so nothing fires yet. When it is, add `data-playbook="3-1-3-1"` to the download link and **switch off "File downloads" in GA4 Enhanced measurement** so downloads aren't counted twice. Enhanced measurement's "Outbound clicks" will also log Ko-fi clicks as `click`; use `support_click` for reporting.
+
+## England 7v7-to-9v9 search and navigation update (13 December 2026)
+
+- **Page:** `/coaching/moving-from-7v7-to-9v9-england/`.
+- **Baseline:** Search Console, 15 November–10 December: **46 search impressions, 0 clicks, average position 5.7**. Google does not expose the page's matching queries in the query-plus-page report, so do not attribute these impressions to a particular target term.
+- **Changes:** Search-led title and description; answer-first summary of four already reviewed points; clear shortcuts to rules, 9v9 and 7v7; add the fourth published 9v9 formation guide. No changes to the FA rules table or David's reviewed coaching guidance.
+- **Events:** `transition_quick_rules`, `transition_quick_formations`, `transition_quick_seven` work through the existing consent-first `track()` function.
+- **Success measures:** After the search listing is recrawled, compare page-level organic clicks/impressions, engaged sessions and outbound journeys to formation guides. Consider at least 28 days, with small-sample cautions. A changed average position alone is not proof of an improvement.
+- **Editorial dates:** Original publication and David Wilson review remain **11 November 2026**. The new `modified` date is **13 December 2026** for page presentation, search copy and navigation.
 
 ## 7v7 2-3-1 mobile quick-start pilot (13 December 2026)
 
