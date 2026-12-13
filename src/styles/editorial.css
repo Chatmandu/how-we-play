@@ -1357,7 +1357,7 @@
   overflow: hidden;
 }
 .issue-cover__quick-shape > img,
-.issue-cover__quick-svg :global(svg) {
+.issue-cover__quick-svg svg {
   display: block;
   width: 100%;
   height: auto;
@@ -1415,7 +1415,7 @@
   .issue-cover--quick h1 { margin-bottom: 12px; font-size: clamp(50px, 13vw, 74px); }
   .issue-cover--quick .issue-cover__promise { font-size: 19px; line-height: 1.28; }
   .issue-cover__quick-shape > img,
-  .issue-cover__quick-svg :global(svg) { max-height: 290px; }
+  .issue-cover__quick-svg svg { max-height: 290px; }
   .issue-cover__quick-choices { display: grid; grid-template-columns: minmax(0,1fr); gap: 7px; }
   .issue-cover__quick-choices a { width: 100%; min-height: 48px; }
   .issue-cover__quick-choices .issue-cover__secondary {
