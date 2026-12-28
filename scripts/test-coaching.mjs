@@ -9,7 +9,7 @@ import { coachingArticles, coachingTopics, cornerDiagrams } from '../src/lib/coa
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(join(root, path), 'utf8');
-assert.equal(coachingArticles.length, 2, 'publish only the two reviewed coaching guides');
+assert.equal(coachingArticles.length, 5, 'retain both existing guides and add three source-led tactical video articles');
 assert.equal(new Set(coachingArticles.map(a => a.slug)).size, coachingArticles.length);
 for (const a of coachingArticles) {
   assert.match(a.published, /^\d{4}-\d{2}-\d{2}$/);
@@ -23,6 +23,42 @@ for (const [name, frame] of Object.entries(cornerDiagrams)) {
 assert.equal(cornerDiagrams.setup9v9.players.filter(p => p.t === 'us').length, 8, '9v9 corner should show eight outfield players');
 assert.equal(cornerDiagrams.setup7v7.players.filter(p => p.t === 'us').length, 6, '7v7 corner should show six outfield players');
 assert(cornerDiagrams.setup9v9.players.some(p => p.id === 'us-cover-a'), 'leave cover behind');
+// A video-led coaching article must have a real source video, its own clear page,
+// internal discovery routes, source attribution, and no invented reviewed-by claim.
+const videoGuides = [
+  ['psg-tactics-for-grassroots-coaches', 'd_gvOSBReP0', 'PSG tactics explained'],
+  ['half-spaces-explained', 'Fa4sUB0DJ9k', 'What are half-spaces'],
+  ['double-pivot-explained', '3CeBWo_ou3w', 'What is a double pivot']
+];
+for (const [slug, youtubeId, phrase] of videoGuides) {
+  const a = coachingArticles.find(x => x.slug === slug);
+  assert(a, `missing new article metadata: ${slug}`);
+  assert.equal(a.video?.id, youtubeId, 'use verified YouTube upload');
+  assert.match(a.video.uploaded, /^2026-12-/);
+  assert(a.video.durationSeconds > 0);
+  assert.equal(a.published, '2026-12-28', 'article date must reflect publication, not video upload');
+  assert.equal(a.reviewer, undefined, 'do not claim a coach reviewed new copy without an approval');
+  assert(a.description.length >= 85 && a.description.length <= 165, 'SEO description must be useful and concise');
+  const source = read(`src/pages/coaching/${slug}/index.astro`);
+  assert(source.includes(phrase), `search intent must be directly addressed for ${slug}`);
+  assert(source.includes('<CoachingFilm id='), `embed the original video on ${slug}`);
+  assert(source.includes('<CoachingNotes placement="article" />'), 'offer optional newsletter');
+  assert(source.includes('coachingVideoStructuredData(site, article)'), 'publish Article, WebPage and VideoObject schema');
+  assert(source.includes('<nav class="coach-related"'), 'offer related coaching guides');
+  assert(source.includes('About this guide:'), 'attribute the underlying video and disclose its limitations');
+  assert(!source.includes('Reviewed by'), 'do not invent a reviewer');
+}
+const coachingFilm = read('src/components/CoachingFilm.astro');
+assert(coachingFilm.includes('data-coach-film-play'), 'film must be a deliberate opt-in click');
+assert(coachingFilm.includes('document.createElement(\'iframe\')'), 'embed only after click');
+assert(coachingFilm.includes('youtube-nocookie.com/embed/'), 'use privacy-enhanced YouTube');
+assert(coachingFilm.includes("track('video_play_click'"), 'track consent-aware video activation');
+const hubTactics = read('src/pages/coaching/index.astro');
+assert(hubTactics.includes('coachingArticles.filter(a => a.video)'), 'show all three video guides on coaching hub');
+assert(hubTactics.includes('articles.map(a =>'), 'topic cards must link every guide, not just the first');
+assert(read('src/lib/social-images.mjs').includes("a.slug === 'attacking-corners' ? cornerDiagrams.setup9v9 : undefined"),
+  'video guides must not misrepresent corner player locations as their own tactical diagrams');
+
 const article = read('src/pages/coaching/attacking-corners/index.astro');
 const hub = read('src/pages/coaching/index.astro');
 assert(article.includes('no deliberate heading') || article.includes('deliberate heading is not allowed'), '7v7 must mention U11 heading restrictions');
