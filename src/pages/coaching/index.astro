@@ -67,6 +67,25 @@ const featuredPitch = renderPitch(cornerDiagrams.setup9v9, { theme: 'blue', titl
     </div>
   </section>
 
+  <section class="ed-section ed-grid coach-video-article__shelf" aria-labelledby="tactics-series-title">
+    <div class="coach-video-article__shelf-head">
+      <p class="ed-kicker">Watch, understand, use</p>
+      <h2 class="ed-h2" id="tactics-series-title">Tactics made simple</h2>
+      <p class="ed-lede">Three full video explainers, with practical written guides you can return to when planning a session. Learn from PSG, find useful half-spaces and understand a midfield pair.</p>
+    </div>
+    <div class="coach-video-article__shelf-grid">
+      {coachingArticles.filter(a => a.video).map((a, i) => (
+        <a class="coach-video-article__shelf-card" href={a.href}>
+          <span class="coach-video-article__shelf-number">{String(i + 1).padStart(2, '0')}</span>
+          <span class="ed-label">{a.formats.join(' / ')} · {a.minutes} min read</span>
+          <strong>{a.shortTitle}</strong>
+          <span>{a.summary}</span>
+          <span class="coach-video-article__shelf-action">Read the guide <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
   <section class="ed-section ed-grid coach-topics" aria-labelledby="coach-topics-title">
     <div class="ed-sh"><h2 class="ed-label" id="coach-topics-title">Browse the coaching topics</h2></div>
     <div class="coach-topics__grid">
@@ -77,8 +96,10 @@ const featuredPitch = renderPitch(cornerDiagrams.setup9v9, { theme: 'blue', titl
           <span class="coach-topic__number">{String(i + 1).padStart(2, '0')}</span>
           <h3>{topic.title}</h3>
           <p>{topic.description}</p>
-          <span class="coach-topic__status">{count ? `${count} guide published` : 'More guides coming'}</span>
-          {count > 0 && <a href={articles[0].href}>Explore the guide <span aria-hidden="true">→</span></a>}
+          <span class="coach-topic__status">{count ? `${count} ${count === 1 ? 'guide' : 'guides'} published` : 'More guides coming'}</span>
+          {count > 0 && <div class="coach-topic__links">
+            {articles.map(a => <a href={a.href}>{a.shortTitle} <span aria-hidden="true">→</span></a>)}
+          </div>}
         </div>;
       })}
     </div>
