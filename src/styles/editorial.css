@@ -1542,3 +1542,91 @@
   .coach-transition__quick-actions { display: none; }
   .coach-transition__quick-facts li { break-inside: avoid; }
 }
+
+
+/* Video-led coaching guides, December 2026. Retain the shared editorial system
+   while giving new source-led guides a readable cover, accessible schematic,
+   click-to-play video and crawlable cross-links. */
+.coach-video-article .coach-article__intro h1 {
+  max-width: 20ch;
+  font-size: clamp(48px, 6.2vw, 88px);
+  line-height: .99;
+  overflow-wrap: normal;
+}
+.coach-video-article .coach-article__section-heading .ed-h2 { max-width: 21ch; }
+.coach-video-article .coach-related { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.coach-video-article .coach-transition__body h3 {
+  margin: 8px 0 -7px;
+  font: 900 clamp(26px, 3vw, 36px)/1 var(--ed-display);
+  text-transform: uppercase;
+}
+.coach-video-article .coach-jobs li div > p + p { margin-top: 14px; }
+.coach-video-article .coach-cue {
+  border-left: 4px solid var(--hwp-color-pitch-blue);
+  padding-left: 12px;
+  font-weight: 700;
+}
+.coach-video-article__media { margin-block: clamp(22px, 5vw, 60px); }
+.coach-video-article__wide { grid-column: 2 / span 10; min-width: 0; }
+.coach-video-article__chapters {
+  background: #E9E6DF;
+  padding: 20px clamp(18px, 2vw, 32px);
+  border-top: 1px solid var(--hwp-color-rule);
+}
+.coach-video-article__chapters .ed-label { margin: 0 0 12px; }
+.coach-video-article__chapters ol {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px;
+}
+.coach-video-article__chapters a {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 10px;
+  padding: 12px 0; align-items: start; border-top: 1px solid var(--hwp-color-rule);
+  color: var(--hwp-text-primary); text-decoration: none; font: 600 14px/1.4 var(--ed-sans);
+}
+.coach-video-article__chapters a time { font-weight: 800; color: var(--hwp-color-pitch-blue); }
+.coach-video-article__chapters a:hover, .coach-video-article__chapters a:focus-visible { text-decoration: underline; }
+.coach-video-article__channels {
+  grid-column: 2 / span 10; margin: 0;
+  background: var(--hwp-color-paper); padding: 14px;
+  border-top: 4px solid var(--hwp-color-ink);
+}
+.coach-video-article__channels svg { display: block; width: 100%; height: auto; }
+.coach-video-article__channels figcaption { font: italic 400 15px/1.5 var(--ed-sans); margin: 12px 0 0; }
+.coach-video-article__shelf { row-gap: 25px; }
+.coach-video-article__shelf-head { grid-column: 2 / span 10; display: grid; gap: 12px; }
+.coach-video-article__shelf-head .ed-lede { max-width: 72ch; }
+.coach-video-article__shelf-grid {
+  grid-column: 2 / span 10; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.coach-video-article__shelf-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 13px;
+  padding: 22px; border-top: 5px solid var(--hwp-color-pitch-blue);
+  background: #E9E6DF; color: var(--hwp-text-primary); text-decoration: none; min-height: 290px;
+}
+.coach-video-article__shelf-card strong {
+  font: 900 clamp(27px, 3.5vw, 43px)/1 var(--ed-display); text-transform: uppercase;
+}
+.coach-video-article__shelf-card > span:nth-last-child(2) { font: 400 15px/1.5 var(--ed-sans); }
+.coach-video-article__shelf-number { font: 900 30px/1 var(--ed-display); color: var(--hwp-color-pitch-blue); }
+.coach-video-article__shelf-action {
+  font: 800 15px/1.3 var(--ed-sans); margin-top: auto; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.coach-video-article__shelf-card:hover { background: var(--hwp-color-ink); color: var(--hwp-color-paper); }
+.coach-video-article__shelf-card:hover .coach-video-article__shelf-number { color: var(--hwp-color-space-yellow); }
+.coach-topic__links { display: flex; flex-direction: column; gap: 9px; width: 100%; }
+.coach-topic__links a { display: block; padding-top: 9px; border-top: 1px solid currentColor; }
+@media (max-width: 1023px) {
+  .coach-video-article__wide, .coach-video-article__chapters, .coach-video-article__channels,
+  .coach-video-article__shelf-head, .coach-video-article__shelf-grid { grid-column: 1 / -1; }
+  .coach-video-article__shelf-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .coach-video-article__chapters ol { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .coach-video-article .coach-related { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 599px) {
+  .coach-video-article .coach-article__intro h1 { font-size: clamp(43px, 12vw, 64px); }
+  .coach-video-article__shelf-grid, .coach-video-article__chapters ol,
+  .coach-video-article .coach-related { grid-template-columns: 1fr; }
+  .coach-video-article__shelf-card { min-height: 0; }
+}
