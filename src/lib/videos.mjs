@@ -136,7 +136,7 @@ export function videoSitemapXml(model) {
     `      <video:publication_date>${a.video.uploaded}</video:publication_date>`,
     '    </video:video>',
     '  </url>'
-  ].join('\\n'));
+  ].join('\n'));
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' +
     [...rows, ...coachingRows].join('\n') + '\n</urlset>\n';
