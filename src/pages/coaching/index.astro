@@ -1,120 +1,144 @@
 ---
-/* Coaching guides collection. Each published guide has a practical diagram, a clear format
- * and a way back to the formation playbooks. Empty future themes are labels, not dead links. */
+/* Search-led, problem-first coaching library. The five published guides are
+ * the product: make all five discoverable without an oversized single feature,
+ * empty categories or a long scroll before the first article. */
 import Base from '../../layouts/Base.astro';
 import model from '../../lib/content.mjs';
-import { renderPitch, longDate } from '../../lib/ui.mjs';
-import { coachingTopics, coachingArticles, firstCoachingArticle, cornerDiagrams } from '../../lib/coaching.mjs';
+import { coachingTopics, coachingArticles } from '../../lib/coaching.mjs';
 
 const site = model.site;
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Coaching guides' }];
 const page = site.url + '/coaching/';
+const guideOrder = [
+  'moving-from-7v7-to-9v9-england',
+  'half-spaces-explained',
+  'attacking-corners',
+  'double-pivot-explained',
+  'psg-tactics-for-grassroots-coaches'
+];
+const articleBySlug = new Map(coachingArticles.map(article => [article.slug, article]));
+const guides = guideOrder.map(slug => articleBySlug.get(slug)).filter(Boolean);
+if (guides.length !== coachingArticles.length) throw new Error('Coaching hub: an article is missing from the public browse list');
+
+const questions = [
+  { slug: 'moving-from-7v7-to-9v9-england', label: 'What changes from 7v7 to 9v9?' },
+  { slug: 'half-spaces-explained', label: 'What are half-spaces?' },
+  { slug: 'attacking-corners', label: 'How do we set up for corners?' },
+  { slug: 'double-pivot-explained', label: 'What is a double pivot?' },
+  { slug: 'psg-tactics-for-grassroots-coaches', label: 'What can we learn from PSG?' }
+].map(q => ({ ...q, article: articleBySlug.get(q.slug) }));
+
+const liveTopics = coachingTopics.filter(topic => guides.some(a => a.topic === topic.id));
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  '@id': page,
-  url: page,
-  name: 'Coaching guides | How We Play Football',
-  description: 'Practical football coaching guides for grassroots teams, with clear diagrams, simple decisions and training ideas.',
+  '@id': page, url: page,
+  name: 'Football coaching guides | How We Play Football',
+  description: 'Free illustrated grassroots football coaching guides for 7v7, 9v9 and 11v11. Practical answers, tactics and clear diagrams.',
   inLanguage: 'en-GB',
   isPartOf: { '@id': site.url + '/#website' },
-  mainEntity: { '@type': 'ItemList', itemListElement: coachingArticles.map((a, i) => ({
-    '@type': 'ListItem', position: i + 1, name: a.title, url: site.url + a.href
-  })) }
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: guides.map((a, i) => ({
+      '@type': 'ListItem', position: i + 1, name: a.title, url: site.url + a.href
+    }))
+  }
 }];
-const featuredPitch = renderPitch(cornerDiagrams.setup9v9, { theme: 'blue', title: cornerDiagrams.setup9v9.title, desc: cornerDiagrams.setup9v9.altSummary });
 ---
-<Base title="Practical Football Coaching Guides | How We Play Football" description="Simple, illustrated grassroots football coaching guides. Learn attacking corners, set-piece setups and how to help young players make decisions." ids={[]} nav="coaching" crumbs={crumbs} ogType="website" jsonLd={jsonLd} editorial meta={{ type: 'coaching_hub', group: 'Coaching guides' }}>
-  <header class="coach-hero ed-grid">
-    <div class="coach-hero__main">
-      <p class="ed-kicker">Beyond the formation · From the touchline</p>
-      <h1>Coaching guides</h1>
-      <p class="ed-stand">Practical answers to the questions that come up every week.</p>
-      <p class="ed-lede">Set pieces, restarts, decisions and training ideas, explained with simple diagrams. Nothing complicated to memorise. Just ideas you can try with your team.</p>
-    </div>
-    <aside class="coach-hero__aside" aria-label="Our approach">
-      <p class="ed-label">How we coach</p>
-      <strong>Simple pictures.<br />Simple decisions.<br />Play together.</strong>
-      <p>Every setup is a starting point. Adapt it to the players you have, give them choices, and let them learn.</p>
-    </aside>
-  </header>
+<Base title="Football Coaching Guides: 7v7, 9v9 & Tactics | How We Play Football"
+  description="Free grassroots football coaching guides for 7v7, 9v9 and 11v11. Explore formations, half-spaces, corners and player roles with videos and diagrams."
+  ids={[]} nav="coaching" crumbs={crumbs} ogType="website" jsonLd={jsonLd} editorial
+  meta={{ type: 'coaching_hub', group: 'Coaching guides' }}>
+  <div class="coach-discovery">
+    <header class="coach-discovery__hero ed-grid">
+      <div class="coach-discovery__intro">
+        <p class="ed-kicker">How We Play Football · Free coaching resources</p>
+        <h1>Football coaching guides</h1>
+        <p class="ed-stand">Good coaching starts with a useful question.</p>
+        <p class="ed-lede">Find straightforward answers for 7v7, 9v9 and 11v11 football. Explore tactics, player roles and matchday decisions through practical examples, original diagrams and videos.</p>
+        <a class="ed-btn" href="#all-coaching-guides">Explore all {guides.length} guides <span aria-hidden="true">→</span></a>
+      </div>
+      <nav class="coach-discovery__questions" aria-label="Find a guide by coaching question">
+        <p class="ed-label">What do you want to understand?</p>
+        <ol>
+          {questions.map((q, i) => <li>
+            <a href={q.article.href} data-coaching-guide={q.slug} data-coaching-location="question-navigation">
+              <span class="coach-discovery__question-number">{String(i + 1).padStart(2, '0')}</span>
+              <span>{q.label}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>)}
+        </ol>
+      </nav>
+    </header>
 
-  <section class="ed-section coach-feature ed-grid" aria-labelledby="coach-feature-title">
-    <div class="ed-sh"><h2 class="ed-label" id="coach-feature-title">Featured coaching guide</h2><span class="ed-label">Set pieces & restarts · 9v9 + 7v7</span></div>
-    <figure class="coach-feature__pitch on-pitch">
-      <div class="coach-plate__bar"><span>How We Play · Coaching guides</span><span>Example · 9v9</span></div>
-      <div class="coach-feature__stage" set:html={featuredPitch} />
-      <figcaption>One corner, clear jobs and room for players to make decisions.</figcaption>
-    </figure>
-    <div class="coach-feature__copy">
-      <p class="ed-kicker">01 · {firstCoachingArticle.category}</p>
-      <h3>{firstCoachingArticle.title}</h3>
-      <p class="ed-stand">{firstCoachingArticle.summary}</p>
-      <p class="coach-feature__meta">{firstCoachingArticle.formats.join(' and ')} · {firstCoachingArticle.minutes} min read · <time datetime={firstCoachingArticle.published}>{longDate(firstCoachingArticle.published)}</time></p>
-      <a class="ed-btn" href={firstCoachingArticle.href}>Read the illustrated guide <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+    <section class="ed-section ed-grid coach-discovery__library" id="all-coaching-guides" aria-labelledby="all-guides-heading">
+      <div class="coach-discovery__section-intro">
+        <div>
+          <p class="ed-kicker">Start with the problem</p>
+          <h2 class="ed-h2" id="all-guides-heading">Choose the guide you need</h2>
+        </div>
+        <p>Five practical guides, each with a clear starting point. Read the answer, watch the example where available, and adapt the idea to your players.</p>
+      </div>
+      <nav class="coach-discovery__topic-nav" aria-label="Jump to a coaching topic">
+        {liveTopics.map(topic => {
+          const guide = guides.find(a => a.topic === topic.id);
+          return <a href={`#guide-${guide.slug}`}>{topic.title}<span aria-hidden="true"> ↓</span></a>;
+        })}
+      </nav>
 
-  <section class="ed-section ed-grid split" aria-labelledby="coach-transition-title">
-    <div class="split__main">
-      <p class="ed-kicker">New · Moving up a format</p>
-      <h2 class="ed-h2" id="coach-transition-title">From 7v7 to 9v9</h2>
-      <p class="ed-lede">The pitch is around 65% bigger, offside arrives and the retreat line goes. See what changes for U12 football in England in 2026/27, and how to help your team adapt.</p>
-    </div>
-    <div class="split__side">
-      <p class="ed-small">A clear comparison of the rules, pitch sizes and matchday decisions, reviewed by David Wilson.</p>
-      <a class="ed-go" href="/coaching/moving-from-7v7-to-9v9-england/">Read the England transition guide →</a>
-    </div>
-  </section>
+      <div class="coach-discovery__cards">
+        {guides.map((article, i) => <article class:list={['coach-discovery__card', i < 2 && 'coach-discovery__card--lead']} id={`guide-${article.slug}`}>
+          <a href={article.href} class="coach-discovery__card-link" data-coaching-guide={article.slug} data-coaching-location="guide-card">
+            <span class="coach-discovery__card-visual">
+              <img src={`/og/coaching/${article.slug}.png`}
+                alt={`How We Play Football illustration: ${article.shortTitle}`}
+                width="1200" height="630" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            </span>
+            <span class="coach-discovery__card-content">
+              <span class="coach-discovery__card-meta">{article.formats.join(' / ')} · {article.category} · {article.minutes} min read</span>
+              <strong class="coach-discovery__card-title">{article.title}</strong>
+              <span class="coach-discovery__card-summary">{article.summary}</span>
+              <span class="coach-discovery__card-cta">Read the guide{article.video ? ' and watch the video' : ''} <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </article>)}
+      </div>
+    </section>
 
-  <section class="ed-section ed-grid coach-video-article__shelf" aria-labelledby="tactics-series-title">
-    <div class="coach-video-article__shelf-head">
-      <p class="ed-kicker">Watch, understand, use</p>
-      <h2 class="ed-h2" id="tactics-series-title">Tactics made simple</h2>
-      <p class="ed-lede">Three full video explainers, with practical written guides you can return to when planning a session. Learn from PSG, find useful half-spaces and understand a midfield pair.</p>
-    </div>
-    <div class="coach-video-article__shelf-grid">
-      {coachingArticles.filter(a => a.video).map((a, i) => (
-        <a class="coach-video-article__shelf-card" href={a.href}>
-          <span class="coach-video-article__shelf-number">{String(i + 1).padStart(2, '0')}</span>
-          <span class="ed-label">{a.formats.join(' / ')} · {a.minutes} min read</span>
-          <strong>{a.shortTitle}</strong>
-          <span>{a.summary}</span>
-          <span class="coach-video-article__shelf-action">Read the guide <span aria-hidden="true">→</span></span>
-        </a>
-      ))}
-    </div>
-  </section>
+    <section class="ed-section ed-grid coach-discovery__formats" aria-labelledby="formations-next-title">
+      <div class="coach-discovery__formats-intro">
+        <p class="ed-kicker">Prefer to start with a shape?</p>
+        <h2 class="ed-h2" id="formations-next-title">Which formation suits your team?</h2>
+        <p>There's no single best formation for every team. Compare starting shapes, playing principles and player responsibilities, then choose a way of playing that suits your group.</p>
+      </div>
+      <nav class="coach-discovery__format-links" aria-label="Browse football formation comparisons">
+        <a href="/formations/5v5/"><span>5v5 football</span><strong>Compare 5v5 formations</strong><span aria-hidden="true">→</span></a>
+        <a href="/formations/7v7/"><span>7v7 football</span><strong>Compare three 7v7 formations</strong><span aria-hidden="true">→</span></a>
+        <a href="/formations/9v9/"><span>9v9 football</span><strong>Compare four 9v9 formations</strong><span aria-hidden="true">→</span></a>
+      </nav>
+    </section>
 
-  <section class="ed-section ed-grid coach-topics" aria-labelledby="coach-topics-title">
-    <div class="ed-sh"><h2 class="ed-label" id="coach-topics-title">Browse the coaching topics</h2></div>
-    <div class="coach-topics__grid">
-      {coachingTopics.map((topic, i) => {
-        const articles = coachingArticles.filter(a => a.topic === topic.id);
-        const count = articles.length;
-        return <div class:list={['coach-topic', count && 'coach-topic--live']} id={topic.id}>
-          <span class="coach-topic__number">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{topic.title}</h3>
-          <p>{topic.description}</p>
-          <span class="coach-topic__status">{count ? `${count} ${count === 1 ? 'guide' : 'guides'} published` : 'More guides coming'}</span>
-          {count > 0 && <div class="coach-topic__links">
-            {articles.map(a => <a href={a.href}>{a.shortTitle} <span aria-hidden="true">→</span></a>)}
-          </div>}
-        </div>;
-      })}
-    </div>
-  </section>
-
-  <section class="ed-section ed-grid coach-next" aria-labelledby="coach-next-title">
-    <div class="coach-next__copy">
-      <p class="ed-kicker">Start with the big picture</p>
-      <h2 class="ed-h2" id="coach-next-title">Find your team shape</h2>
-      <p>Coaching guides answer one matchday question. Formation playbooks show how those decisions fit together across the whole pitch.</p>
-    </div>
-    <nav class="coach-next__links" aria-label="Formation guides">
-      <a href="/formations/5v5/">5v5 formation guides <span aria-hidden="true">→</span></a>
-      <a href="/formations/7v7/">7v7 formation guides <span aria-hidden="true">→</span></a>
-      <a href="/formations/9v9/">9v9 formation guides <span aria-hidden="true">→</span></a>
-    </nav>
-  </section>
+    <section class="ed-section ed-grid coach-discovery__note" aria-labelledby="coaching-approach-title">
+      <div>
+        <p class="ed-kicker">How we approach the game</p>
+        <h2 class="ed-h2" id="coaching-approach-title">Simple pictures. Simple decisions.</h2>
+      </div>
+      <div>
+        <p>Our ideas are starting points, not instructions to follow every step. Help players notice space, support one another and enjoy learning the game. Check your league's rules and the source notes on each guide.</p>
+        <a href="/about/">About How We Play Football and our coaching standards <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+<script>
+  import { track } from '../../scripts/analytics.mjs';
+  document.querySelectorAll<HTMLAnchorElement>('[data-coaching-guide]').forEach(link => {
+    link.addEventListener('click', () => {
+      track('coaching_guide_select', {
+        guide_slug: link.dataset.coachingGuide || '',
+        placement: link.dataset.coachingLocation || ''
+      });
+    });
+  });
+</script>
 </Base>

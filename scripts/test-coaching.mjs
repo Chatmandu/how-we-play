@@ -54,10 +54,30 @@ assert(coachingFilm.includes('document.createElement(\'iframe\')'), 'embed only 
 assert(coachingFilm.includes('youtube-nocookie.com/embed/'), 'use privacy-enhanced YouTube');
 assert(coachingFilm.includes("track('video_play_click'"), 'track consent-aware video activation');
 const hubTactics = read('src/pages/coaching/index.astro');
-assert(hubTactics.includes('coachingArticles.filter(a => a.video)'), 'show all three video guides on coaching hub');
-assert(hubTactics.includes('articles.map(a =>'), 'topic cards must link every guide, not just the first');
+assert(hubTactics.includes('guideOrder.map(slug => articleBySlug.get(slug))'), 'show all five articles in one visible editorial library');
+assert(hubTactics.includes('guides.map((article, i) =>'), 'render every article as a direct-link card');
 assert(read('src/lib/social-images.mjs').includes("a.slug === 'attacking-corners' ? cornerDiagrams.setup9v9 : undefined"),
   'video guides must not misrepresent corner player locations as their own tactical diagrams');
+
+// Search-led coaching library: no empty topic teasers and no oversized single
+// corner image blocking access to other useful coaching articles.
+assert(hubTactics.includes('Football Coaching Guides: 7v7, 9v9 & Tactics'), 'search title reflects real grassroots coaching demand');
+assert(hubTactics.includes('<h1>Football coaching guides</h1>'), 'primary heading matches search intent');
+assert(hubTactics.includes('questions.map((q, i) =>'), 'show five question-led entry points immediately');
+assert(hubTactics.includes('coachingTopics.filter(topic => guides.some(a => a.topic === topic.id))'),
+  'only show topic filters with published guides');
+assert(hubTactics.includes('data-coaching-location="guide-card"'), 'track guide selection across the full article grid');
+assert(hubTactics.includes("track('coaching_guide_select'"), 'consent-first measurement of coaching guide selections');
+assert(hubTactics.includes('id="all-coaching-guides"'), 'allow immediate jump to the complete collection');
+assert(hubTactics.includes('class="coach-discovery__cards"'), 'use a visible, responsive card layout');
+assert(!hubTactics.includes('featuredPitch') && !hubTactics.includes('coach-feature__pitch'),
+  'do not make a single corner diagram the main coaching hub feature');
+assert(!hubTactics.includes('More guides coming'), 'avoid empty category cards before published guides');
+for (const href of ['/formations/5v5/', '/formations/7v7/', '/formations/9v9/']) {
+  assert(hubTactics.includes(href), 'retain pathways to free formation comparisons');
+}
+assert(read('src/lib/social-images.mjs').includes("title: 'FOOTBALL COACHING GUIDES'"),
+  'social preview reflects complete coaching library rather than just set pieces');
 
 const article = read('src/pages/coaching/attacking-corners/index.astro');
 const hub = read('src/pages/coaching/index.astro');

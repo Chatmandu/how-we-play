@@ -16,9 +16,9 @@ export function socialImageSpecs(model) {
   ];
   specs.push({
     route: '/coaching/', image: '/og/pages/coaching.png',
-    title: 'COACHING GUIDES', eyebrow: 'HOW WE PLAY FOOTBALL · FROM THE TOUCHLINE',
-    deck: 'Practical set pieces, restarts and decisions for grassroots coaches.',
-    frame: cornerDiagrams.setup9v9
+    title: 'FOOTBALL COACHING GUIDES', eyebrow: 'HOW WE PLAY FOOTBALL · FREE RESOURCES',
+    deck: '7v7, 9v9 and 11v11 tactics. Clear answers, videos and original coaching diagrams.',
+    frame: undefined
   });
   for (const a of coachingArticles) {
     specs.push({
