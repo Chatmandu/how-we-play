@@ -7,6 +7,8 @@ import { loadModel, loadRaw } from './load-content.mjs';
 import { buildModel } from '../src/lib/model.mjs';
 import { publishedVideos, videoForFormation, videoStructuredData, videoSitemapXml } from '../src/lib/videos.mjs';
 import { socialImageForRoute } from '../src/lib/social-images.mjs';
+import { coachingArticles } from '../src/lib/coaching.mjs';
+import { coachingVideoStructuredData } from '../src/lib/coaching-video.mjs';
 
 const repoFile = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const pub = loadModel('public');
@@ -69,11 +71,23 @@ for (const v of videos) {
   assert.equal(webpage.url, pub.site.url + v.href);
 }
 
+const coachingFilms = coachingArticles.filter(a => a.video);
+assert.equal(coachingFilms.length, 3, 'three verified source-led coaching videos');
+for (const a of coachingFilms) {
+  const [article, video, webpage] = coachingVideoStructuredData(pub.site, a);
+  assert.equal(article.video['@id'], video['@id']);
+  assert.equal(video.uploadDate, a.video.uploaded);
+  assert.equal(video.duration, 'PT' + Math.floor(a.video.durationSeconds / 60) + 'M' + (a.video.durationSeconds % 60) + 'S');
+  assert.equal(video.embedUrl, 'https://www.youtube-nocookie.com/embed/' + a.video.id);
+  assert.equal(video.thumbnailUrl[0], pub.site.url + '/og/coaching/' + a.slug + '.png');
+  assert.equal(video.contentUrl, undefined, 'embedded video is owned by YouTube, not hosted by HWP');
+  assert.equal(webpage.mainEntity['@id'], article['@id']);
+}
 const verified = videos.filter(v => v.uploadDate && v.durationSeconds != null);
 const xml = videoSitemapXml(pub);
 assert(xml.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'));
-assert.equal((xml.match(/<video:video>/g) || []).length, videos.length);
-assert.equal((xml.match(/<loc>/g) || []).length, videos.length);
+assert.equal((xml.match(/<video:video>/g) || []).length, videos.length + coachingFilms.length);
+assert.equal((xml.match(/<loc>/g) || []).length, videos.length + coachingFilms.length);
 for (const v of videos) {
   assert(xml.includes('<loc>' + pub.site.url + v.href + '</loc>'));
   assert(xml.includes('<video:thumbnail_loc>' + pub.site.url + v.thumbnail + '</video:thumbnail_loc>'));
@@ -82,8 +96,13 @@ for (const v of videos) {
   if (v.uploadDate) assert(xml.includes('<video:publication_date>' + v.uploadDate + '</video:publication_date>'));
   if (v.durationSeconds != null) assert(xml.includes('<video:duration>' + v.durationSeconds + '</video:duration>'));
 }
-assert.equal((xml.match(/<video:publication_date>/g) || []).length, verified.length);
-assert.equal((xml.match(/<video:duration>/g) || []).length, verified.length);
+assert.equal((xml.match(/<video:publication_date>/g) || []).length, verified.length + coachingFilms.length);
+assert.equal((xml.match(/<video:duration>/g) || []).length, verified.length + coachingFilms.length);
+for (const a of coachingFilms) {
+  assert(xml.includes('<loc>' + pub.site.url + a.href + '</loc>'), 'index coaching article in video sitemap');
+  assert(xml.includes('<video:thumbnail_loc>' + pub.site.url + '/og/coaching/' + a.slug + '.png</video:thumbnail_loc>'));
+  assert(xml.includes('<video:publication_date>' + a.video.uploaded + '</video:publication_date>'));
+}
 assert(!xml.includes('<video:publication_date>null</video:publication_date>'), 'never invent unknown dates');
 assert(!xml.includes('<video:duration>null</video:duration>'), 'never invent unknown times');
 assert(!xml.includes('eLIhEpv2QYA'), 'unembedded Shorts not in site watch page sitemap');
@@ -110,4 +129,4 @@ const changed = raw.formations.find(f => f.format === '9v9' && f.slug === '3-1-3
 changed.rules[0].cue += ' ';
 const gateClosed = buildModel(raw, 'public');
 assert(!publishedVideos(gateClosed).some(v => v.youtubeId === 'KEKPal0Upd4'), 'losing review approval removes a video watch page');
-console.log('PASS  Seven reviewed videos: watch pages, privacy, metadata, sitemap and publication gate');
+console.log('PASS  Seven reviewed formation videos plus three source-led coaching films: schemas, sitemap and publication gate');

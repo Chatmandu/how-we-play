@@ -1,0 +1,127 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CoachingFilm from '../../../components/CoachingFilm.astro';
+import CoachingNotes from '../../../components/CoachingNotes.astro';
+import model from '../../../lib/content.mjs';
+import { longDate } from '../../../lib/ui.mjs';
+import { coachingArticles } from '../../../lib/coaching.mjs';
+import { coachingVideoStructuredData } from '../../../lib/coaching-video.mjs';
+
+const site = model.site;
+const article = coachingArticles.find(a => a.slug === 'half-spaces-explained');
+if (!article) throw new Error('Missing half-spaces article');
+const jsonLd = coachingVideoStructuredData(site, article);
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Coaching guides', href: '/coaching/' }, { label: article.shortTitle }];
+---
+<Base title="What Are Half-Spaces in Football? 9v9 Explained | How We Play Football" description={article.description}
+  ids={[]} nav="coaching" crumbs={crumbs} ogType="article" jsonLd={jsonLd}
+  editorial meta={{ type: 'coaching_article', format: '9v9', group: 'Coaching guides' }}>
+  <article class="coach-article coach-transition coach-video-article">
+    <header class="coach-article__cover ed-grid">
+      <div class="coach-article__intro">
+        <p class="ed-kicker">Coaching guide 04 · Tactics made simple</p>
+        <h1>What are half-spaces in football?</h1>
+        <p class="ed-stand">Half-spaces are the two channels between the middle of the pitch and the wings. Here's how young footballers can recognise them, find passing angles and make useful decisions in 9v9.</p>
+        <div class="coach-article__byline">
+          <span>By <a href="/about/">{site.author.name}</a> · Grassroots coach</span>
+          <span><time datetime={article.published}>{longDate(article.published)}</time> · {article.minutes} min read</span>
+          <span>9v9 football · Space and movement</span>
+        </div>
+      </div>
+      <nav class="coach-article__contents" aria-label="On this page">
+        <p class="ed-label">In this guide</p>
+        <ol>
+          <li><a href="#quick-answer">What is a half-space?</a></li>
+          <li><a href="#five-channels">See the five channels</a></li>
+          <li><a href="#watch-film">Watch the explainer</a></li>
+          <li><a href="#example">A simple 9v9 example</a></li>
+          <li><a href="#principles">How to coach the idea</a></li>
+          <li><a href="#related">Related formations</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section class="coach-article__section ed-grid" id="quick-answer" aria-labelledby="half-answer-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">The short answer</p>
+        <h2 class="ed-h2" id="half-answer-heading">Where are the half-spaces?</h2>
+      </div>
+      <div class="coach-transition__body">
+        <p><strong>A half-space sits between the central part of the pitch and a wide channel.</strong> There is one on the left and one on the right. It is a useful place to receive because the player on the ball may be able to find options towards the centre, further forward or out wide.</p>
+        <p>Coaches often picture the pitch as five vertical channels to talk about movement and space. Players do not need to stand permanently in those lanes. The point is to recognise where a useful passing option might appear as teammates and opponents move.</p>
+        <p><strong>Half-spaces are not the same as playing between the lines.</strong> A half-space describes an area across the width of the pitch; playing between the lines describes a position between units of the opposing team. A player might be in both at once.</p>
+      </div>
+    </section>
+
+    <section class="coach-article__section ed-grid" id="five-channels" aria-labelledby="half-channels-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">A simple visual</p>
+        <h2 class="ed-h2" id="half-channels-heading">Think of the pitch in five channels</h2>
+        <p class="ed-lede">A schematic view, not a rule about where players have to stand. The two highlighted lanes are the half-spaces.</p>
+      </div>
+      <figure class="coach-video-article__channels">
+        <svg viewBox="0 0 700 350" role="img" aria-labelledby="half-pitch-title half-pitch-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="half-pitch-title">Five vertical channels on a football pitch, with both half-spaces highlighted</title>
+          <desc id="half-pitch-desc">From left to right: wide left, left half-space, centre, right half-space and wide right. The two half-spaces are between the centre and the wings. The view is schematic and has no player positions.</desc>
+          <rect x="1" y="1" width="698" height="348" fill="#2747E8"/>
+          <rect x="141" y="2" width="140" height="346" fill="#0E1A24" opacity=".43"/>
+          <rect x="421" y="2" width="140" height="346" fill="#0E1A24" opacity=".43"/>
+          <g fill="none" stroke="#D4DDFE" stroke-width="2"><rect x="1" y="1" width="698" height="348"/><path d="M141 1V349M281 1V349M421 1V349M561 1V349M1 175H699"/><circle cx="350" cy="175" r="43"/><path d="M281 1V53H421V1M281 349V297H421V349"/></g>
+          <g fill="#FFFFFF" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">
+            <text x="71" y="104">WIDE</text><text x="211" y="104">HALF-SPACE</text><text x="351" y="104">CENTRE</text><text x="491" y="104">HALF-SPACE</text><text x="631" y="104">WIDE</text>
+          </g>
+        </svg>
+        <figcaption>Two half-spaces, either side of the central channel. The drawing is a teaching aid, not a recommended formation or instruction to hold fixed positions.</figcaption>
+      </figure>
+    </section>
+
+    <div class="coach-video-article__media ed-grid">
+      <div class="coach-video-article__wide">
+        <CoachingFilm id={article.video.id} title={article.video.title} eyebrow="9V9 · FINDING SPACE" duration="7:45" format="9v9" />
+      </div>
+    </div>
+
+    <section class="coach-article__section ed-grid" id="example" aria-labelledby="half-example-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">Put it into practice</p>
+        <h2 class="ed-h2" id="half-example-heading">How can a number 10 use a half-space in 9v9?</h2>
+      </div>
+      <div class="coach-transition__body">
+        <p>Imagine your number 7 staying wide on the right. Their defender has a choice: move towards the winger or protect the area inside. If the defender moves wide, your number 10 might find space between that defender and the middle of the pitch.</p>
+        <p>If number 10 receives there, they could turn forwards, find the striker, combine with the winger or keep possession. The useful decision depends on the pressure, the angle and who else is available. If the inside pass is blocked, there is no prize for forcing it.</p>
+        <p>The same idea works on the left. Players can also move through the half-space without receiving, taking a defender's attention and giving someone else a passing option. <strong>We want players to notice what the opposition do, not run to a marked area because the coach says so.</strong></p>
+      </div>
+    </section>
+
+    <section class="coach-article__section ed-grid" id="principles" aria-labelledby="half-principles-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">Useful coaching questions</p>
+        <h2 class="ed-h2" id="half-principles-heading">Three ways to introduce the idea</h2>
+        <p class="ed-lede">Keep the language simple. Younger players do not need to remember the term before they recognise the space.</p>
+      </div>
+      <ol class="coach-jobs">
+        <li><b>01</b><div><h3>Where can you help the ball carrier?</h3><p>Encourage players to offer a different passing angle rather than standing directly behind a defender.</p></div></li>
+        <li><b>02</b><div><h3>What happens if the defender goes wide?</h3><p>Let a player stay wide and another explore the space inside. The defender's movement makes the decision meaningful.</p></div></li>
+        <li><b>03</b><div><h3>Can you receive and face forwards?</h3><p>If a player receives under pressure, the safer decision may be to combine or recycle possession. Turning isn't always the right answer.</p></div></li>
+      </ol>
+      <div class="coach-takeaway"><p class="ed-kicker">Remember</p><strong>Spot the space. Don't force the pass.</strong><p>Half-spaces are useful because they create choices, not because every attack should go through them.</p></div>
+    </section>
+
+    <section class="coach-article__section ed-grid" id="related" aria-labelledby="half-related-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">See it in a starting shape</p>
+        <h2 class="ed-h2" id="half-related-heading">Which 9v9 formations can use half-spaces?</h2>
+        <p class="ed-lede">All four starting shapes can create opportunities inside or outside. Their different partnerships change where support may come from.</p>
+      </div>
+      <nav class="coach-related" aria-label="Related guides about 9v9 and movement">
+        <a href="/formations/9v9/3-1-3-1/"><span>9v9 formation</span><strong>3-1-3-1</strong><span aria-hidden="true">→</span></a>
+        <a href="/formations/9v9/3-3-2/"><span>9v9 formation</span><strong>3-3-2</strong><span aria-hidden="true">→</span></a>
+        <a href="/formations/9v9/3-2-3/"><span>9v9 formation</span><strong>3-2-3</strong><span aria-hidden="true">→</span></a>
+        <a href="/formations/9v9/2-2-3-1/"><span>9v9 formation</span><strong>2-2-3-1</strong><span aria-hidden="true">→</span></a>
+        <a href="/coaching/psg-tactics-for-grassroots-coaches/"><span>Coaching guide</span><strong>Movement ideas from PSG</strong><span aria-hidden="true">→</span></a>
+      </nav>
+      <div class="coach-source"><p><strong>About this guide:</strong> Based on our <a href="https://www.youtube.com/watch?v=Fa4sUB0DJ9k" target="_blank" rel="noopener noreferrer">half-spaces video explainer</a>. For more detailed tactical reading, see <a href="https://learning.coachesvoice.com/cv/half-spaces-football-tactics-explained/" target="_blank" rel="noopener noreferrer">Coaches' Voice on half-spaces</a>. Our examples are simplified for grassroots coaching, not a requirement to play in fixed channels.</p></div>
+    </section>
+  </article>
+  <CoachingNotes placement="article" />
+</Base>
