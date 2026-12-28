@@ -27,8 +27,10 @@ export function socialImageSpecs(model) {
       deck: a.slug === 'moving-from-7v7-to-9v9-england'
         ? 'A bigger pitch. Offside. No retreat line. The England 2026/27 changes explained for coaches.'
         : a.summary,
+      // Do not mislabel a generic corner formation as a PSG, half-space or 11v11 double-pivot graphic.
+      // The brand social generator will draw its neutral tactical pitch for these video-led guides.
       visual: a.slug === 'moving-from-7v7-to-9v9-england' ? 'pitch-comparison' : undefined,
-      frame: a.slug === 'moving-from-7v7-to-9v9-england' ? undefined : cornerDiagrams.setup9v9
+      frame: a.slug === 'attacking-corners' ? cornerDiagrams.setup9v9 : undefined
     });
   }
   const videos = publishedVideos(model);
