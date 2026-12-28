@@ -6,6 +6,7 @@
  * The formation guide remains the editorial source for coaching descriptions.
  */
 import { publishedIssues } from './editorial.mjs';
+import { coachingArticles } from './coaching.mjs';
 
 const releases = [
   {
@@ -121,7 +122,22 @@ export function videoSitemapXml(model) {
     '    </video:video>',
     '  </url>'
   ].join('\n'));
+  // Index the three verified video-led coaching articles alongside formation watch pages.
+  // Their OG thumbnails are generated from the brand's original art.
+  const coachingRows = coachingArticles.filter(a => a.video).map(a => [
+    '  <url>',
+    `    <loc>${escapeXml(siteBase + a.href)}</loc>`,
+    '    <video:video>',
+    `      <video:thumbnail_loc>${escapeXml(siteBase + '/og/coaching/' + a.slug + '.png')}</video:thumbnail_loc>`,
+    `      <video:title>${escapeXml(a.video.title)}</video:title>`,
+    `      <video:description>${escapeXml(a.description)}</video:description>`,
+    `      <video:player_loc>${escapeXml('https://www.youtube-nocookie.com/embed/' + a.video.id)}</video:player_loc>`,
+    `      <video:duration>${a.video.durationSeconds}</video:duration>`,
+    `      <video:publication_date>${a.video.uploaded}</video:publication_date>`,
+    '    </video:video>',
+    '  </url>'
+  ].join('\\n'));
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' +
-    rows.join('\n') + '\n</urlset>\n';
+    [...rows, ...coachingRows].join('\n') + '\n</urlset>\n';
 }
