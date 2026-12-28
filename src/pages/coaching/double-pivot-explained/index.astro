@@ -1,0 +1,124 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CoachingFilm from '../../../components/CoachingFilm.astro';
+import CoachingNotes from '../../../components/CoachingNotes.astro';
+import model from '../../../lib/content.mjs';
+import { longDate } from '../../../lib/ui.mjs';
+import { coachingArticles } from '../../../lib/coaching.mjs';
+import { coachingVideoStructuredData } from '../../../lib/coaching-video.mjs';
+
+const site = model.site;
+const article = coachingArticles.find(a => a.slug === 'double-pivot-explained');
+if (!article) throw new Error('Missing double pivot coaching article');
+const jsonLd = coachingVideoStructuredData(site, article);
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Coaching guides', href: '/coaching/' }, { label: article.shortTitle }];
+---
+<Base title="What Is a Double Pivot in Football? 11v11 Guide | How We Play Football" description={article.description}
+  ids={[]} nav="coaching" crumbs={crumbs} ogType="article" jsonLd={jsonLd}
+  editorial meta={{ type: 'coaching_article', format: '11v11', group: 'Coaching guides' }}>
+  <article class="coach-article coach-transition coach-video-article">
+    <header class="coach-article__cover ed-grid">
+      <div class="coach-article__intro">
+        <p class="ed-kicker">Coaching guide 05 · Tactics made simple</p>
+        <h1>What is a double pivot in football?</h1>
+        <p class="ed-stand">A double pivot is a pair of central midfielders who work in front of the defence. They help a team build attacks, offer different passing angles and protect the middle when the ball is lost.</p>
+        <div class="coach-article__byline">
+          <span>By <a href="/about/">{site.author.name}</a> · Grassroots coach</span>
+          <span><time datetime={article.published}>{longDate(article.published)}</time> · {article.minutes} min read</span>
+          <span>11v11 football · 4-2-3-1 example</span>
+        </div>
+      </div>
+      <nav class="coach-article__contents" aria-label="On this page">
+        <p class="ed-label">In this guide</p>
+        <ol>
+          <li><a href="#quick-answer">What is a double pivot?</a></li>
+          <li><a href="#watch-film">Watch the video</a></li>
+          <li><a href="#roles">How two midfielders work</a></li>
+          <li><a href="#cues">Three coaching cues</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#transition">From 9v9 to 11v11</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section class="coach-article__section ed-grid" id="quick-answer" aria-labelledby="pivot-answer-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">The short answer</p>
+        <h2 class="ed-h2" id="pivot-answer-heading">How does a double pivot work?</h2>
+      </div>
+      <div class="coach-transition__body">
+        <p>In football, a <strong>double pivot</strong> usually means two midfielders operating in front of the back line. They help the team play forwards and protect important central space. A <a href="https://www.youtube.com/watch?v=3CeBWo_ou3w" target="_blank" rel="noopener noreferrer">4-2-3-1</a> is a common way to show the partnership, but it isn't the only formation that can use it.</p>
+        <p>In our 11v11 explainer, we call the players number 6 and number 8. They do not have to stand level with each other, and they do not always do the same job. One might offer a passing option closer to the ball while the other positions themselves to help with the next pass or to provide cover if possession changes.</p>
+        <p>The simplest way to think about the role is <strong>two midfielders, different angles, shared responsibility</strong>.</p>
+      </div>
+    </section>
+
+    <div class="coach-video-article__media ed-grid">
+      <div class="coach-video-article__wide">
+        <CoachingFilm id={article.video.id} title={article.video.title} eyebrow="11V11 · MIDFIELD PARTNERSHIPS" duration="8:33" format="11v11" />
+      </div>
+    </div>
+
+    <section class="coach-article__section ed-grid" id="roles" aria-labelledby="pivot-roles-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">The partnership</p>
+        <h2 class="ed-h2" id="pivot-roles-heading">What do the two midfielders actually do?</h2>
+        <p class="ed-lede">They must read the ball, their teammates and the opposition together. Standing in the right shape at kick-off is only the beginning.</p>
+      </div>
+      <ol class="coach-jobs">
+        <li><b>01</b><div><h3>Give defenders different passing options</h3><p>If both midfielders stand on the same line and are covered by one opponent, they can be difficult to reach. By offering different angles and distances, the pair can help the centre-backs find a route forwards. One may be available immediately while the other supports the next action.</p></div></li>
+        <li><b>02</b><div><h3>Connect the number 10 and wide players</h3><p>The midfielders should recognise where the next useful option is. Sometimes that means a pass into the number 10. Sometimes it means using a full-back or moving the ball to a wide teammate. The pair help link the defence to the attacking players without always playing the final pass themselves.</p></div></li>
+        <li><b>03</b><div><h3>Let one support while the other covers</h3><p>If one midfielder moves forwards or towards the ball, the other considers the space left behind. That does not make one an attacker and the other a permanent defender. Their roles may change as the ball moves.</p></div></li>
+        <li><b>04</b><div><h3>React together when the ball is lost</h3><p>The nearest player may be able to delay or press. Their partner protects space behind and helps stop an easy pass through the middle. As with any defensive principle, the rest of the team must help; two midfielders cannot cover the entire pitch alone.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="coach-article__section ed-grid" id="cues" aria-labelledby="pivot-cues-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">Keep it teachable</p>
+        <h2 class="ed-h2" id="pivot-cues-heading">Three coaching cues for a double pivot</h2>
+        <p class="ed-lede">These are the same three short prompts used in our video. They help players make a decision without having to learn a tactical lecture.</p>
+      </div>
+      <ol class="coach-jobs">
+        <li><b>01</b><div><h3>One helps now. One helps next.</h3><p>Look for different passing lines. When one midfielder receives, the other should already be thinking about the next choice.</p></div></li>
+        <li><b>02</b><div><h3>One goes. One stays.</h3><p>Support attacks without leaving both players ahead of the ball. These roles can switch as the game changes.</p></div></li>
+        <li><b>03</b><div><h3>Protect the middle.</h3><p>When the team loses possession, the midfield pair look to delay forward progress, cover and recover together.</p></div></li>
+      </ol>
+      <div class="coach-takeaway"><p class="ed-kicker">The key idea</p><strong>Two players. Not two identical jobs.</strong><p>A double pivot works best when the midfielders respond to each other, not when they stand side by side waiting for the ball.</p></div>
+    </section>
+
+    <section class="coach-article__section ed-grid" id="mistakes" aria-labelledby="pivot-mistakes-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">Things to watch for</p>
+        <h2 class="ed-h2" id="pivot-mistakes-heading">Common double-pivot mistakes</h2>
+      </div>
+      <div class="coach-transition__body">
+        <h3>Both midfielders stand flat</h3>
+        <p>When both players occupy the same horizontal line, opponents may find it easier to block their passing lanes. Encourage a staggered relationship when that creates a useful option, rather than insisting that both always sit in the same position.</p>
+        <h3>Both follow the ball</h3>
+        <p>If the two midfielders move towards the ball at the same moment, there may be no one available behind them to support or protect. Ask who can help now and who can stay connected for the next action.</p>
+        <h3>The pair become too cautious</h3>
+        <p>Two deeper midfielders may bring security, but they can also leave one fewer player higher up the pitch. A double pivot is a choice, not automatically an improvement over a single holding midfielder. The right decision depends on the players and the challenges of the match.</p>
+      </div>
+    </section>
+
+    <section class="coach-article__section ed-grid" id="transition" aria-labelledby="pivot-transition-heading">
+      <div class="coach-article__section-heading">
+        <p class="ed-kicker">Moving up a format</p>
+        <h2 class="ed-h2" id="pivot-transition-heading">Can a 9v9 team learn the idea before 11v11?</h2>
+      </div>
+      <div class="coach-transition__body">
+        <p>Yes. If your players have used the <a href="/formations/9v9/3-2-3/">3-2-3 formation in 9v9</a>, they may already recognise the principle of two midfielders creating different angles and supporting one another. That is a useful foundation as they begin learning 11v11 roles.</p>
+        <p>You do not need to introduce a complete 4-2-3-1 immediately. Start by asking the midfield pair how they can make themselves available and what happens if the ball is lost. Let them find answers through playing, then develop the details as the group gains confidence.</p>
+        <p>And if your team plays with one holding player, the principles of support and cover remain useful. <strong>The aim is not to force a formation. It is to help players understand their decisions.</strong></p>
+      </div>
+      <nav class="coach-related" aria-label="Related football coaching guides">
+        <a href="/formations/9v9/3-2-3/"><span>9v9 formation</span><strong>3-2-3 explained</strong><span aria-hidden="true">→</span></a>
+        <a href="/coaching/half-spaces-explained/"><span>Coaching guide</span><strong>Finding half-spaces</strong><span aria-hidden="true">→</span></a>
+        <a href="/coaching/psg-tactics-for-grassroots-coaches/"><span>Coaching guide</span><strong>Five PSG-inspired ideas</strong><span aria-hidden="true">→</span></a>
+      </nav>
+      <div class="coach-source"><p><strong>About this guide:</strong> Based on our <a href="https://www.youtube.com/watch?v=3CeBWo_ou3w" target="_blank" rel="noopener noreferrer">double pivot explainer</a>. For more background, see <a href="https://learning.coachesvoice.com/cv/double-pivot-football-tactics-explained-bayern-munich-chelsea/" target="_blank" rel="noopener noreferrer">Coaches' Voice on the double pivot</a>. These are adaptable coaching ideas, not a single mandatory formation or official FA guidance.</p></div>
+    </section>
+  </article>
+  <CoachingNotes placement="article" />
+</Base>
