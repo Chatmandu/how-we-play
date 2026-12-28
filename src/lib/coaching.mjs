@@ -23,6 +23,48 @@ export const coachingArticles = [
     formats: ['9v9', '7v7']
   },
   {
+    slug: 'psg-tactics-for-grassroots-coaches',
+    href: '/coaching/psg-tactics-for-grassroots-coaches/',
+    title: 'PSG tactics explained: five ideas for grassroots coaches',
+    shortTitle: 'Five ideas from PSG',
+    description: 'How do PSG play under Luis Enrique? Explore five simple tactics grassroots coaches can adapt for 9v9 and 11v11 football, with video and training ideas.',
+    summary: 'Five lessons from PSG: give two passing options, recognise movement, switch play, combine with runners and press together. Adapt the ideas, not the exact shape.',
+    category: 'Tactics made simple',
+    topic: 'in-possession',
+    published: '2026-12-28',
+    minutes: 8,
+    formats: ['9v9', '11v11'],
+    video: { id: 'd_gvOSBReP0', title: 'PSG Tactics Explained: 5 Ideas Grassroots Coaches Can Use', uploaded: '2026-12-27T14:20:57Z', durationSeconds: 695 }
+  },
+  {
+    slug: 'half-spaces-explained',
+    href: '/coaching/half-spaces-explained/',
+    title: 'What are half-spaces in football?',
+    shortTitle: 'Half-spaces explained',
+    description: 'What are half-spaces in football? Learn where they are, how to use them in 9v9, and how wide players and midfielders create passing options.',
+    summary: 'Half-spaces are the channels between the middle and the wings. See how 9v9 players can find them, combine and recognise when the pass is on.',
+    category: 'Tactics made simple',
+    topic: 'in-possession',
+    published: '2026-12-28',
+    minutes: 6,
+    formats: ['9v9'],
+    video: { id: 'Fa4sUB0DJ9k', title: 'Half-Spaces Explained in Youth Football | Finding Space in 9v9', uploaded: '2026-12-12T19:42:04Z', durationSeconds: 465 }
+  },
+  {
+    slug: 'double-pivot-explained',
+    href: '/coaching/double-pivot-explained/',
+    title: 'What is a double pivot in football?',
+    shortTitle: 'Double pivot explained',
+    description: 'What is a double pivot in football? Learn how two midfielders work together in a 4-2-3-1, provide passing options and protect the middle in 11v11.',
+    summary: 'A double pivot is two midfielders working ahead of the defence. Learn how they offer passing angles, share responsibilities and help protect central space.',
+    category: 'Tactics made simple',
+    topic: 'in-possession',
+    published: '2026-12-28',
+    minutes: 6,
+    formats: ['11v11'],
+    video: { id: '3CeBWo_ou3w', title: 'Double Pivot Explained | 11v11 Football for Grassroots Football Coaches', uploaded: '2026-12-20T08:41:02Z', durationSeconds: 513 }
+  },
+  {
     slug: 'moving-from-7v7-to-9v9-england',
     href: '/coaching/moving-from-7v7-to-9v9-england/',
     title: '7v7 to 9v9: what changes in England?',
