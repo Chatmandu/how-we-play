@@ -1,62 +1,105 @@
 ---
-/* The video library lists only explainers already on approved formation guides. */
+/* All published standard/long-form HWP films, not only reviewed formation
+ * watch pages. Other published films play here without leaving the site. */
 import Base from '../../layouts/Base.astro';
+import VideoLibraryPlayer from '../../components/VideoLibraryPlayer.astro';
 import model from '../../lib/content.mjs';
-import { publishedVideos } from '../../lib/videos.mjs';
-// Newly released videos with unverified upload metadata appear first, without inventing a date.
-const videos = publishedVideos(model).slice().sort((a, b) =>
-  a.uploadDate && b.uploadDate ? b.uploadDate.localeCompare(a.uploadDate) :
-  a.uploadDate ? 1 : b.uploadDate ? -1 : 0
-);
+import { longFormVideoLibrary } from '../../lib/videos.mjs';
+
+const videos = longFormVideoLibrary(model);
+const groups = [
+  { id: 'tactics', title: 'Tactics and coaching ideas', intro: 'Pressing together, playing through pressure, finding space and learning from professional examples.' },
+  { id: 'formations', title: 'Formation explainers', intro: 'Our 5v5, 7v7 and 9v9 formation films, including the comparison of four 9v9 shapes.' },
+  { id: 'set-pieces', title: 'Set-piece playbooks', intro: 'Practical corner-kick ideas explained step by step, with an accompanying free coaching guide.' },
+  { id: 'rules', title: 'Rules and moving up', intro: 'Understand offside and what changes when young players move from 7v7 to 9v9.' }
+].map(group => ({ ...group, videos: videos.filter(v => v.group === group.id) }))
+  .filter(group => group.videos.length > 0);
 const url = model.site.url + '/videos/';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Videos' }];
 const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'CollectionPage',
-  '@id': url, url, name: 'Football formation video explainers',
-  description: 'Watch free illustrated coaching explainers for 7v7 and 9v9 football formations.',
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': url, url,
+  name: 'Football coaching videos: formations, tactics and set pieces',
+  description: 'Watch free full-length football coaching videos for 5v5, 7v7, 9v9 and 11v11: formations, pressing, playing out, offside, set pieces and tactical ideas.',
+  inLanguage: 'en-GB',
   isPartOf: { '@id': model.site.url + '/#website' },
-  mainEntity: { '@type': 'ItemList', itemListElement: videos.map((v, i) => ({
-    '@type': 'ListItem', position: i + 1, name: v.title, url: model.site.url + v.href
-  })) }
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: videos.map((v, i) => ({
+      '@type': 'ListItem', position: i + 1, name: v.title,
+      url: model.site.url + v.href
+    }))
+  }
 }];
+const durationLabel = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 ---
-<Base title="Football Formation Videos: 7v7 & 9v9 Explained | How We Play Football"
-  description={`Watch ${videos.length} free 7v7 and 9v9 football formation explainers for grassroots coaches. Starting shapes, player roles and four playing principles.`}
+<Base title="Football Coaching Videos: Formations & Tactics | How We Play Football"
+  description="Watch free football coaching videos for 5v5, 7v7, 9v9 and 11v11. Full formation explainers, pressing, playing out, offside, corners and tactics."
   ids={[]} crumbs={crumbs} nav="videos" jsonLd={jsonLd} ogType="website" editorial
   meta={{ type: 'video_collection', group: 'Video explainers' }}>
-  <header class="page-head ed-grid">
+  <header class="page-head ed-grid video-index__intro">
     <div class="page-head__text">
       <p class="ed-kicker">Watch · How We Play Football</p>
-      <h1>Formation videos</h1>
-      <p class="ed-stand">Watch our illustrated explainers for 7v7 and 9v9 football. Each film introduces a starting shape, the players' jobs and four simple principles. Start with a video, then follow the link to the full free formation guide.</p>
-      <p class="ed-small">Videos are hosted by YouTube. Our player only connects to YouTube when you choose to play a film. <a href="/privacy/#video">How video privacy works →</a></p>
+      <h1>Football coaching videos</h1>
+      <p class="ed-stand">Simple explanations. Better decisions on the pitch.</p>
+      <p class="ed-lede">Explore our published long-form football videos, from 5v5, 7v7 and 9v9 formations to pressing, set pieces, offside and the ideas behind how teams play. Watch a film, then explore the free guide where one is available.</p>
+      <p class="ed-small">Our videos are hosted on YouTube. The player only connects to YouTube when you choose Play. <a href="/privacy/#video">How video privacy works →</a></p>
     </div>
-    <div class="page-head__aside">
-      <p class="ed-kicker">Published full-length explainers</p>
-      <p class="ed-lede">{videos.length} videos</p>
-      <p class="ed-small">Looking for the formation guides without a video? <a href="/formations/5v5/">Explore 5v5</a>, <a href="/formations/7v7/">7v7</a> or <a href="/formations/9v9/">9v9</a>.</p>
-    </div>
+    <nav class="page-head__aside video-index__nav" aria-label="Browse long-form video categories">
+      <p class="ed-kicker">{videos.length} published longer videos</p>
+      <p class="ed-label">Find what you want to watch</p>
+      {groups.map(group => <a href={`#${group.id}-videos`}>
+        <span>{group.title}</span><span class="video-index__nav-count">{group.videos.length}</span><span aria-hidden="true">↓</span>
+      </a>)}
+    </nav>
   </header>
 
-  <section class="ed-section ed-grid video-library" aria-labelledby="video-library-heading">
-    <div class="video-library__intro">
-      <p class="ed-kicker">All full explainers</p>
-      <h2 class="ed-h2" id="video-library-heading">Choose a video to watch</h2>
+  {groups.map(group => <section class="ed-section ed-grid video-index__section" id={`${group.id}-videos`} aria-labelledby={`${group.id}-video-heading`}>
+    <div class="video-index__section-heading">
+      <div>
+        <p class="ed-kicker">Watch the full explainers · {group.videos.length} {group.videos.length === 1 ? 'video' : 'videos'}</p>
+        <h2 class="ed-h2" id={`${group.id}-video-heading`}>{group.title}</h2>
+      </div>
+      <p>{group.intro}</p>
     </div>
-    <ol class="video-library__list">
-      {videos.map(v => (
-        <li class="video-library__item">
-          <a href={v.href} class="video-library__link">
-            <span class="video-library__image"><img src={v.thumbnail} alt={`Branded illustration for the ${v.formation} ${v.format} formation explainer`} width="1200" height="630" loading="lazy" decoding="async" /></span>
-            <span class="video-library__copy">
-              <span class="ed-label">{v.format} · Full video{v.durationSeconds != null ? ` · ${Math.floor(v.durationSeconds / 60)} min` : ''}</span>
-              <strong>{v.formation} formation explained</strong>
-              <span>{v.description}</span>
-              <span class="video-library__action">Watch the full explainer →</span>
-            </span>
+    <ol class="video-index__cards">
+      {group.videos.map(v => <li class="video-index__card">
+        {v.kind === 'in-page' ? (
+          <VideoLibraryPlayer id={v.youtubeId} title={v.displayTitle} label={v.format}
+            durationSeconds={v.durationSeconds} format={v.format} />
+        ) : (
+          <a href={v.href} class="video-index__art-link" aria-label={`Watch ${v.displayTitle} on its full video or coaching guide page`}>
+            <img src={v.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+            <span class="video-index__art-play" aria-hidden="true">▶</span>
           </a>
-        </li>
-      ))}
+        )}
+        <div class="video-index__card-copy">
+          <p class="video-index__meta">{v.format} · {durationLabel(v.durationSeconds)} · Full explainer</p>
+          <h3>{v.kind === 'in-page' ? v.displayTitle : <a href={v.href}>{v.displayTitle}</a>}</h3>
+          <p>{v.description}</p>
+          <div class="video-index__card-links">
+            {v.kind !== 'in-page' && <a class="video-index__primary-link" href={v.href}>Watch the full video <span aria-hidden="true">→</span></a>}
+            <a href={v.guideHref} class="video-index__guide-link">{v.guideLabel} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </li>)}
     </ol>
+  </section>)}
+
+  <section class="ed-section ed-grid video-index__more" aria-labelledby="video-next-heading">
+    <div>
+      <p class="ed-kicker">More than a video</p>
+      <h2 class="ed-h2" id="video-next-heading">Take the idea to the pitch</h2>
+    </div>
+    <div>
+      <p>Our illustrated coaching guides show how the ideas connect to player responsibilities and simple decisions. Choose a format or browse the coaching library to find something to try with your team.</p>
+      <nav aria-label="Related football coaching resources">
+        <a href="/coaching/">All coaching guides <span aria-hidden="true">→</span></a>
+        <a href="/formations/5v5/">5v5 formations <span aria-hidden="true">→</span></a>
+        <a href="/formations/7v7/">7v7 formations <span aria-hidden="true">→</span></a>
+        <a href="/formations/9v9/">9v9 formations <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
   </section>
 </Base>
