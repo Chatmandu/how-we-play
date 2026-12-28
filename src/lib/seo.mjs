@@ -174,9 +174,10 @@ const lastEdit = (f, section) => asDate(section?.updated || f.issue?.updated || 
 export function sitemapLastmod(route, model) {
   if (route === '/privacy/') return asDate(model.site.privacy?.lastUpdated);
   // Sitemap lastmod records the date OUR pages changed, not the YouTube upload time.
-  // The original library/watch pages launched on 12 Nov; a new 3-2-1 page and
-  // library update are published on 16 Nov. This does not edit coach review dates.
-  if (route === '/videos/' || route === '/videos/7v7-3-2-1/') return '2026-11-16';
+  // The original watch pages launched in November. On 28 Dec the video
+  // collection expanded to every published longer film; watch-page dates remain unchanged.
+  if (route === '/videos/') return '2026-12-28';
+  if (route === '/videos/7v7-3-2-1/') return '2026-11-16';
   if (publishedVideos(model).some(v => v.href === route)) return '2026-11-12';
   const coachingArticle = coachingArticles.find(a => a.href === route);
   if (coachingArticle) return asDate(coachingArticle.modified || coachingArticle.published);
