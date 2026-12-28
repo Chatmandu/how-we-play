@@ -1,0 +1,93 @@
+---
+/* Compact, branded film card. Standard YouTube embeds are only created after a
+ * deliberate Play click. No external thumbnail images or YouTube connections on load. */
+interface Props {
+  id: string;
+  title: string;
+  label: string;
+  durationSeconds: number;
+  format: string;
+}
+const { id, title, label, durationSeconds, format } = Astro.props;
+if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('VideoLibraryPlayer: unverified video ID');
+const duration = `${Math.floor(durationSeconds / 60)}:${String(durationSeconds % 60).padStart(2, '0')}`;
+const youtubeUrl = `https://www.youtube.com/watch?v=${id}`;
+---
+<div class="video-standalone" id={`watch-${id}`} data-library-player data-video-id={id}
+  data-video-title={title} data-video-format={format}>
+  <div class="video-standalone__frame">
+    <button class="video-standalone__button" type="button" data-library-play
+      aria-label={`Play ${title}. YouTube will load when you press Play.`}>
+      <span class="video-standalone__art" aria-hidden="true">
+        <span class="video-standalone__copy">
+          <span class="video-standalone__brand">HOW WE PLAY FOOTBALL</span>
+          <span class="video-standalone__label">{label}</span>
+          <strong>{title}</strong>
+          <span class="video-standalone__time">{duration} · FULL VIDEO</span>
+        </span>
+        <span class="video-standalone__pitch">
+          <svg viewBox="0 0 240 330" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="12" width="204" height="306" stroke="#D5DDFF" stroke-width="2"/>
+            <path d="M18 165H222M68 12V60H172V12M68 318V270H172V318" stroke="#D5DDFF" stroke-width="2"/>
+            <circle cx="120" cy="165" r="31" stroke="#D5DDFF" stroke-width="2"/>
+          </svg>
+        </span>
+      </span>
+      <span class="video-standalone__play" aria-hidden="true">▶</span>
+      <span class="video-standalone__play-text">PLAY THE EXPLAINER</span>
+    </button>
+  </div>
+  <p class="video-standalone__privacy">YouTube loads when you choose Play. <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+</div>
+<style>
+  .video-standalone { min-width: 0; scroll-margin-top: 32px; }
+  .video-standalone__frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--hwp-color-ink); overflow: hidden; }
+  .video-standalone__frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-standalone__button { cursor: pointer; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: var(--hwp-color-paper); color: var(--hwp-color-ink); text-align: left; }
+  .video-standalone__button:focus-visible { outline: 4px solid var(--hwp-color-space-yellow); outline-offset: -5px; }
+  .video-standalone__art { position: absolute; inset: 0; display: grid; grid-template-columns: 1.3fr .7fr; }
+  .video-standalone__copy { min-width: 0; padding: clamp(12px,2.3vw,25px); display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .video-standalone__brand { font: 900 clamp(8px,1vw,12px)/1.2 var(--ed-display); letter-spacing: .11em; }
+  .video-standalone__label { color: var(--hwp-color-pitch-blue); font: 800 clamp(10px,1.2vw,16px)/1.1 var(--ed-sans); }
+  .video-standalone__copy strong { font: 900 clamp(22px,2.3vw,35px)/.99 var(--ed-display); text-transform: uppercase; text-wrap: balance; max-width: 17ch; }
+  .video-standalone__time { font: 800 clamp(9px,1.1vw,13px)/1.2 var(--ed-display); margin-top: 5px; }
+  .video-standalone__pitch { background: var(--hwp-color-pitch-blue); padding: 6%; display: block; overflow: hidden; }
+  .video-standalone__pitch svg { width: 100%; height: 100%; display: block; }
+  .video-standalone__play { position: absolute; display: grid; place-items: center; top: 50%; left: 64%; transform: translate(-50%,-50%); width: clamp(43px,6vw,70px); aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--hwp-color-ink); background: var(--hwp-color-space-yellow); font-size: 18px; padding-left: 3px; }
+  .video-standalone__play-text { position: absolute; bottom: 10px; right: 10px; background: var(--hwp-color-ink); color: var(--hwp-color-paper); font: 900 clamp(9px,1.1vw,12px)/1 var(--ed-display); letter-spacing: .07em; padding: 8px 10px; }
+  .video-standalone__privacy { font: 400 13px/1.5 var(--ed-sans); color: var(--hwp-text-secondary); margin: 8px 0 0; }
+  .video-standalone__privacy a { color: inherit; text-underline-offset: 3px; }
+  @media (max-width: 599px) {
+    .video-standalone__copy { padding: 11px; gap: 5px; }
+    .video-standalone__copy strong { font-size: clamp(21px,5vw,32px); }
+    .video-standalone__brand { font-size: 8px; }
+    .video-standalone__label { font-size: 10px; }
+    .video-standalone__time { font-size: 9px; }
+    .video-standalone__play { left: 66%; width: 42px; }
+    .video-standalone__play-text { right: 6px; bottom: 6px; }
+  }
+</style>
+<script>
+  import { track } from '../scripts/analytics.mjs';
+  document.querySelectorAll<HTMLElement>('[data-library-player]').forEach(root => {
+    const trigger = root.querySelector<HTMLButtonElement>('[data-library-play]');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const id = root.dataset.videoId || '';
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      track('video_play_click', {
+        video_id: id, format: root.dataset.videoFormat || '', formation: ''
+      });
+      const frame = root.querySelector<HTMLElement>('.video-standalone__frame');
+      if (!frame) return;
+      const iframe = document.createElement('iframe');
+      iframe.title = root.dataset.videoTitle || 'How We Play Football full-length video';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.setAttribute('allowfullscreen', '');
+      frame.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+</script>

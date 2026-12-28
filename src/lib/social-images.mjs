@@ -3,7 +3,7 @@
  * This is also the single source of truth for OG tags and Article image JSON-LD. */
 import { publishedIssues } from './editorial.mjs';
 import { coachingArticles, cornerDiagrams } from './coaching.mjs';
-import { publishedVideos } from './videos.mjs';
+import { publishedVideos, longFormVideoLibrary } from './videos.mjs';
 
 export const DEFAULT_SOCIAL_IMAGE = '/og/default.png';
 
@@ -36,8 +36,8 @@ export function socialImageSpecs(model) {
   const videos = publishedVideos(model);
   specs.push({
     route: '/videos/', image: '/og/pages/videos.png',
-    title: 'FOOTBALL FORMATION VIDEOS', eyebrow: 'HOW WE PLAY FOOTBALL · WATCH',
-    deck: `${videos.length} full-length illustrated football formation explainers for 7v7 and 9v9 coaches.`,
+    title: 'FOOTBALL COACHING VIDEOS', eyebrow: 'HOW WE PLAY FOOTBALL · WATCH',
+    deck: `${longFormVideoLibrary(model).length} full-length films: formations, tactics, pressing, offside and set pieces for grassroots coaches.`,
     frame: videos[0]?.f.shape
   });
   for (const v of videos) {
